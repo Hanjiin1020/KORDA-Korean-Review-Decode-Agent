@@ -1,0 +1,52 @@
+# Evaluation models (README section 4) and shared decoding settings.
+# Thinking is off for every model: enable_thinking=False is passed to the chat template.
+
+decoding:
+  temperature: 0.0        # greedy -> deterministic, one run per condition
+  top_p: 1.0
+  max_tokens: 1024
+  seed: 0
+
+engine:
+  dtype: bfloat16
+  max_model_len: 4096
+  gpu_memory_utilization: 0.85
+  enforce_eager: true     # skip CUDA graph capture; 50 prompts do not need it
+
+models:
+  gemma4-e4b:
+    hf_id: google/gemma-4-E4B-it
+    line: Gemma 4
+    pool: small
+    chat_template_kwargs: {enable_thinking: false}
+    engine_kwargs: {limit_mm_per_prompt: {image: 0, audio: 0, video: 0}}
+  gemma4-12b:
+    hf_id: google/gemma-4-12B-it
+    line: Gemma 4
+    pool: big
+    chat_template_kwargs: {enable_thinking: false}
+    engine_kwargs: {limit_mm_per_prompt: {image: 0, audio: 0, video: 0}}
+  qwen3-8b:
+    hf_id: Qwen/Qwen3-8B
+    line: Qwen3
+    pool: small
+    chat_template_kwargs: {enable_thinking: false}
+  qwen3-14b:
+    hf_id: Qwen/Qwen3-14B
+    line: Qwen3
+    pool: big
+    chat_template_kwargs: {enable_thinking: false}
+  midm2-mini:
+    hf_id: K-intelligence/Midm-2.0-Mini-Instruct
+    line: Mi:dm 2.0
+    pool: small
+    # Official template always prepends KT's default Korean system prompt (kept as-is)
+    # and injects today's date; date_string pins it for reproducibility.
+    chat_template_kwargs: {enable_thinking: false, date_string: "01 Dec 2026"}
+  midm2-base:
+    hf_id: K-intelligence/Midm-2.0-Base-Instruct
+    line: Mi:dm 2.0
+    pool: big
+    # Official template always prepends KT's default Korean system prompt (kept as-is)
+    # and injects today's date; date_string pins it for reproducibility.
+    chat_template_kwargs: {enable_thinking: false, date_string: "01 Dec 2026"}

@@ -1,0 +1,8 @@
+You will be given a Korean review of an accommodation, written by a guest.
+Interpret the review and answer with a JSON object with exactly these keys:
+{
+  "reasoning": "how you interpreted the review, step by step",
+  "decoded": "what the reviewer means, written as plain, standard Korean",
+  "rating": the star rating the reviewer would give, an integer from 1 to 5
+}
+Output only the JSON object.
