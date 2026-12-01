@@ -1,0 +1,31 @@
+# 로컬 전용 자료: 참고 논문 PDF, 과제 공지 사진
+docs/
+
+# 모델 가중치·캐시
+*.safetensors
+*.bin
+*.pt
+*.gguf
+hf_cache/
+.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# 비밀 정보
+.env
+*.key
+
+# 작업 로그 (Slurm 등)
+logs/
+slurm-*.out
+*.log
+
+# 에디터·OS
+.vscode/
+.idea/
+.DS_Store
