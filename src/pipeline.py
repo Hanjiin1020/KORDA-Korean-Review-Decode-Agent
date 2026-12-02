@@ -79,7 +79,7 @@ CONDITIONS.update({
 # vision-tool transcriptions: benchmark items, few-shot examples (FS-k), false-positive set (FP-k)
 VLM_FILES = [ROOT / "results/vlm_tool/qwen3vl-8b/transcriptions.jsonl",
              ROOT / "results/vlm_tool/qwen3vl-8b_fewshot/transcriptions.jsonl",
-             ROOT / "logs/acro_fp/vlm/transcriptions.jsonl"]
+             ROOT / "results/vlm_tool/qwen3vl-8b_acro_fp/transcriptions.jsonl"]
 VLM = {}
 ACRO_MIN_LINES = 3
 ACRO_GAP = 2

@@ -26,7 +26,7 @@ for ((i = 0; i < ${#MODEL_LIST[@]}; i++)); do
     rc=$?
     if [ -z "${IDS:-}" ] && [ -z "${SKIP_FP:-}" ]; then
       CUDA_VISIBLE_DEVICES=$g "$PY" src/pipeline.py --model "$m" --run "$RUN" \
-        --out logs/acro_fp/cumulative --data logs/acro_fp/acro_fp.csv --conditions "${FP_CONDITIONS:-C2,C3}" \
+        --out results/acro_fp/cumulative --data data/acro_fp.csv --conditions "${FP_CONDITIONS:-C2,C3}" \
         > "$OUT/_logs/${m}_run${RUN}_fp_${FP_CONDITIONS:-C2-C3}.log" 2>&1
     fi
     echo "=== $(date '+%F %T') GPU$g end   $m run$RUN (exit $rc)"

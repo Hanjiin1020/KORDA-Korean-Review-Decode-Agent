@@ -1,7 +1,63 @@
 # KORDA: Korean Review Decode Agent
 
 > 변형된 한국어 숙소 후기("에어비앤비체")를 읽는 LLM 에이전트 · NLP 기말 과제
-> 최종 갱신: 2026-12-01 · 현재 단계: **1단계 (데이터셋 점검) · 2단계 (평가 도구 준비)**
+> 최종 갱신: 2026-12-02 · 현재 단계: **7단계 (최종 분석·발표 준비)**. 실험(2~6단계)은 끝났고, 데이터셋 점검(1단계)과 일반화 검사가 남았다 (0절).
+
+## 0. 처음 읽는 사람에게
+
+### 지금까지의 결과
+
+6개 모델 평균 Score (0.4x + 0.4C + 0.2Rt), 3회 반복 평균 ± 표준편차:
+
+| 조건 | 구성 | Score |
+|---|---|---|
+| C0 | vanilla | 0.298 ± 0.001 |
+| C1sg | + M1 문자 정규화 도구 | 0.425 ± 0.004 |
+| C2sg | + M2 세로드립 판정 | 0.571 ± 0.002 |
+| **C3s** | **+ M3 예시 5개 (최종 구성)** | **0.618 ± 0.003** |
+| C3tvs | C3s + VLM 판독 (선택 확장) | 0.640 ± 0.004 |
+
+- 최종 구성은 C3s다. vanilla보다 6개 모델 모두 올랐다.
+- 방법을 더하는 순서와 상관없는 기여(Shapley)는 M1 +0.108, M2 +0.103, M3 +0.063이고, 출력 형식 지시 + 루프 재시도가 +0.046이다.
+- 방법과 조건의 정의는 7절에 있다.
+
+### 읽는 순서
+
+1. 이 README의 0절과 7절
+2. [`analysis/INSIGHTS.md`](analysis/INSIGHTS.md): 실험에서 얻은 통찰 11가지 (가장 먼저 읽을 문서)
+3. [`analysis/final_repeated.md`](analysis/final_repeated.md): 최종 구성을 정한 과정과 3회 반복 결과
+4. [`analysis/order_study.md`](analysis/order_study.md): 방법 순서 실험과 방법별 기여(Shapley)
+5. 필요할 때 보는 문서:
+   - [`method_selection.md`](analysis/method_selection.md): 방법 16개 조건 비교, 최종 3개를 고른 근거
+   - [`stylefix_run1.md`](analysis/stylefix_run1.md): 출력 형식 결함 수정
+   - [`vlm_tool.md`](analysis/vlm_tool.md): VLM 판독 실험
+   - [`cumulative_run1.md`](analysis/cumulative_run1.md): 누적 평가 1회차와 세로드립 판정 규칙 비교
+
+[`analysis/METHODS_BOARD.md`](analysis/METHODS_BOARD.md)는 실험 중에 두 작업 세션이 주고받은 작업 기록이다. 읽지 않아도 된다.
+
+### 남은 일
+
+**팀원 B (데이터·방법론)**
+
+| # | 할 일 | 하는 방법 | 결과물 | 왜 필요한가 |
+|---|---|---|---|---|
+| 1 | 정답 별점 검토 | [`data/DATASET.md`](data/DATASET.md) 4절의 초안을 보지 않고 20개(원문 S01~S10, T5-01~T5-10)에 별점을 따로 매긴다. 초안과의 가중 κ를 내고, 다른 곳은 합의한다 | `analysis/dataset_audit.md`, 바꾸면 `data/dataset.csv` PR | 정답 별점은 한 사람이 매긴 초안이다. 별점이 바뀌면 A가 점수만 다시 계산한다(재생성 불필요) |
+| 2 | 데이터셋 점검 | 각 문항이 자기 유형 규칙대로 변형됐는지 확인하고, 한국어 화자 몇 명에게 일부 문항을 풀게 해 "한국인은 읽는다"는 전제를 확인한다 (7절 1단계) | `analysis/dataset_audit.md` | 과제 배점 "평가데이터 직접 작성(5점)"의 근거 |
+| 3 | 일반화 검사 문항 | M1 유사 문자 표에 **없는** 문자로 T2·T4 방식 문항을 10개 안팎 만든다. 원문은 50문항과 겹치지 않게 한다 | `data/generalization.csv` (`dataset.csv`와 같은 열) | 표와 예시를 만든 사람이 테스트를 이미 봤다(누설 위험). 표에 없는 글자에서도 효과가 있어야 일반화를 주장할 수 있다 |
+| 4 | (선택) 세로드립 오탐 세트 늘리기 | 세로드립이 아닌 평범한 여러 줄 후기를 [`data/acro_fp.csv`](data/acro_fp.csv)에 더한다 | `data/acro_fp.csv` | 오탐률(현재 2/72)의 근거가 12문항뿐이다 |
+| 5 | 발표 준비 | Related Work 논문 2~3편 찾기, 데이터 출처·제작 방식 설명, 맡을 슬라이드 정하기 | 슬라이드 | 슬라이드 초안에 빈칸으로 남아 있다 |
+
+3번에서 어떤 문자가 표에 있는지는 이렇게 확인한다 (데이터셋에 쓴 7자 r, H, i, l, º, ㉦, ょ는 모두 표에 있다):
+
+```bash
+python3 -c "import sys; sys.path.insert(0, 'src'); import hangul_tools as h; print(h.TABLE.get('ʀ'))"   # None이면 표에 없음
+```
+
+**팀원 A (평가)**
+
+- B의 일반화 문항이 오면 C0·C3s를 3회 실행하고 채점한다.
+- 정답 별점이 바뀌면 모든 조건을 다시 채점한다 (`python src/metrics.py <결과 폴더>`).
+- 슬라이드 결과 부분과 README 결과 정리
 
 ## 1. 주제
 
@@ -86,10 +142,11 @@ Output only the JSON object.
 
 - `reasoning`을 맨 앞에 둔다. thinking 모드를 끄기 때문에, 해석 과정을 먼저 쓰고 답을 내게 하려는 것이다.
 - vanilla 지시문에는 "글자가 변형돼 있다", "세로로 읽어라" 같은 힌트를 넣지 않는다. 이런 힌트는 에이전트 조건에서 더하는 개입으로 따로 기록한다.
+- 방법 조건(C1 이후)에서는 system prompt 끝에 출력 형식 지시 한 줄을 덧붙인다: 원문의 단어·어순·어미·높임 수준을 그대로 두고, `decoded`는 한국어로만 쓴다 (`src/pipeline.py`의 `STYLE_NOTE`). 이 지시가 없으면 모델이 "~습니다"체로 바꿔 쓰거나 영어 번역을 붙여 글자 점수 C가 깎였다.
 
 ## 6. 평가 지표
 
-중간 발표에서 정한 식. 가중치 α, β, γ는 아직 정하지 않았다.
+중간 발표에서 정한 식.
 
 $$\text{Score} = \alpha\,x + \beta\,C + \gamma\,Rt$$
 
@@ -103,81 +160,87 @@ y: 정답(`gold_answer`), ŷ: 출력의 `decoded`, s: 정답 별점(`gold_rating
 
 정답 별점이 1~3점에 몰려 있어서 "항상 1점"이라고만 답해도 Rt 평균이 0.795가 나온다. γ는 작게 두는 편이 낫다.
 
+- 가중치: α, β, γ = 0.4, 0.4, 0.2 ([`configs/metrics.yaml`](configs/metrics.yaml))
+- x의 NLI 모델: `Huffon/klue-roberta-base-nli` (KLUE NLI로 학습한 한국어 RoBERTa)
+- JSON 파싱에 실패한 출력은 x, C, Rt 모두 0점이다. 반복 출력이 NLI에서 높은 점수를 받는 문제를 막기 위해서다.
+- 구현: [`src/metrics.py`](src/metrics.py). `python src/metrics.py <결과 폴더>`로 `scores.jsonl`, `summary.csv`, `summary_by_type.csv`를 만든다 (NLI 모델 때문에 GPU에서 실행).
+
+
 ## 7. 진행 단계와 역할 분담
 
-팀원 A는 **평가** (추론 코드, 지표, 실행, 결과 정리), 팀원 B는 **데이터·방법론** (데이터셋 점검, 방법론 조사·구현)을 맡는다. 맡는 폴더가 겹치지 않게 나눠서 충돌을 줄인다. 분석과 발표는 함께 한다.
+팀원 A는 **평가** (추론 코드, 지표, 실행, 결과 정리), 팀원 B는 **데이터·방법론** (데이터셋 점검, 방법론 조사·구현)을 맡는다. 분석과 발표는 함께 한다.
 
 | 단계 | 할 일 | 담당 | 산출물 | 상태 |
 |---|---|---|---|---|
 | 0 | 준비: 데이터 정리, 저장소, 모델·입출력·지표 결정 | 공동 | 이 README, `data/` | 완료 |
-| 1 | 데이터셋 적정성 점검 (정적 점검) | B | `analysis/dataset_audit.md` | 진행 전 |
-| 2 | 평가 도구: 추론 코드, 출력 파싱, 지표 | A | `src/`, `configs/`, `scripts/` | 진행 전 |
-| 3 | Vanilla 평가: 6개 모델 × 50문항 | A | `results/vanilla/` | 진행 전 |
-| 4 | 실패 분석 → Action Item 도출 + 데이터셋 문항 분석 | 공동 (분석 A, 해석 B) | `analysis/` | 진행 전 |
-| 5 | 방법론 3가지 조사·구현 | B (도구 구현은 A 지원) | `knowledge/`, `src/` | 진행 전 |
-| 6 | 방법론 단계별 평가 | A | `results/` | 진행 전 |
-| 7 | 최종 분석, 슬라이드 10장, 저장소 정리 | 공동 | 슬라이드, 이 README | 진행 전 |
+| 1 | 데이터셋 적정성 점검 | B | `analysis/dataset_audit.md` | **진행 전** (0절 남은 일 1·2) |
+| 2 | 평가 도구: 추론 코드, 출력 파싱, 지표 | A | `src/infer.py`, `src/parse.py`, `src/metrics.py` | 완료 |
+| 3 | Vanilla 평가: 6개 모델 × 50문항 | A | `results/vanilla/`, `results/cumulative/run*/C0/` | 완료 |
+| 4 | 실패 분석 → Action Item 도출 | 공동 | `analysis/method_selection.md`, `analysis/INSIGHTS.md` | 완료 |
+| 5 | 방법론: 16개 조건 비교 → 최종 3개 | A (B 검토) | `src/hangul_tools.py`, `src/pipeline.py`, `knowledge/` | 완료 |
+| 6 | 방법론 단계별 평가: 3회 반복, 순서 실험 | A | `results/cumulative/`, `analysis/final_repeated.md`, `analysis/order_study.md` | 완료 |
+| 7 | 최종 분석, 슬라이드, 저장소 정리 | 공동 | 슬라이드, 이 README | 진행 중 |
 
-1단계와 2단계는 서로 기다릴 필요가 없으므로 동시에 시작한다.
+### 최종 방법 (5단계 결과)
 
-### 1단계. 데이터셋 적정성 점검 (B)
+| 방법 | 내용 | 코드·자료 | 주로 고치는 유형 |
+|---|---|---|---|
+| M1 문자 정규화 도구 | 유사 문자를 한글 자모로 바꾸고(표 476자: Unicode TR39 · NFKC · 모양 규칙 · 가나 발음), 자모를 음절로 다시 조합한다. 공백을 뺀 문장과 줄 첫 글자도 함께 보여 준다 | `src/hangul_tools.py`, `knowledge/ext/confusables.txt` | T2 유사 문자, T4 |
+| M2 세로드립 판정 | 3줄 이상인 후기는 줄 첫 글자를 따로 보여 주고 "의미 있는 문구인가"를 묻는다. 그 문구만 보고 별점을 매긴 뒤, 의미가 있고 본 답과 별점이 2점 이상 다르면 숨은 메시지로 답을 바꾼다 | `src/pipeline.py` | T5 |
+| M3 예시 5개 | 유형별 풀이 예시를 도구 출력과 같은 형식으로 보여 준다. 벤치마크 문장과 벤치마크에 쓴 유사 문자는 쓰지 않았다 | `knowledge/fewshot.json` | T1, T3, T5 |
 
-"50문항이 평가 데이터로 쓸 만한가"를 실험 전에 점검한다.
+- **모든 방법 조건에 공통으로 넣은 것**:
+  - 출력 형식 지시: 원문의 단어·어미를 그대로 두고 한국어로만 쓰게 한다
+  - 루프 재시도: 잘리거나 파싱에 실패한 출력만 `repetition_penalty` 1.15로 다시 생성한다
+- **선택 확장**: VLM(Qwen3-VL-8B)이 후기 이미지를 읽고, 그 판독문을 도구 출력에 더한다 (`src/vlm_reader.py`).
+- **효과가 없어 뺀 방법**: 규칙서(문법서), 자기 검토(verify·refine), 샘플 여러 개 중 고르기(sc3·multi3), 별점 다시 매기기. 근거는 `analysis/method_selection.md`.
+- **처음 계획(M1 지식, M2 도구, M3 후보 종합)과 달라진 이유**:
+  - 규칙서와 후보 종합은 효과가 잡음 수준이었다.
+  - 세로드립은 따로 판정하는 단계가 있어야 풀렸다.
 
-- **정답 별점 검토**: 초안(`data/DATASET.md` 4절)과 별개로 B가 20개(원문 10 + 5유형 10)에 별점을 따로 매기고, 초안과의 일치도(가중 κ)를 낸다. 다른 곳은 합의해 확정한다.
-- **변형 규칙 일관성**: 각 문항이 자기 유형의 규칙대로 변형됐는지, 다른 유형 규칙이 섞이지 않았는지 확인한다.
-- **사람이 읽을 수 있는지**: "한국인은 쉽게 읽는다"는 전제를 확인한다. 한국어 화자 몇 명에게 일부 문항을 풀게 해 정답률을 본다.
-- **지표가 데이터에 맞는지**: 5유형은 정답(숨긴 메시지)이 짧아서 모델이 풀어 쓰면 C가 낮게 나온다. Rt는 "항상 1점"만으로도 0.795가 나온다. 이런 한계를 정리해 가중치를 정할 근거로 쓴다.
-- **개발용 예시 분리**: 방법론(5단계)을 만들 때 50문항을 보면서 다듬으면 평가가 부풀려진다. 규칙서나 few-shot 예시에 쓸 문장은 50문항과 겹치지 않는 문장으로 따로 만든다.
-
-3단계 결과가 나오면 4단계에서 **문항 분석**을 더한다. 모든 모델이 맞히거나 모두 틀리는 문항, 유형별 난이도가 의도대로(4유형이 가장 어려움 등) 나오는지 본다.
-
-### 2단계. 평가 도구 준비 (A)
-
-- **추론 코드**: 6개 모델 공통. chat template에 system prompt를 넣고, thinking을 끄고, 문항마다 새 컨텍스트로 실행한다. GPU 노드에서 vLLM 또는 transformers로 돌린다.
-- **모델 점검**: 6개 모델을 로드해 2~3문항으로 확인한다. system prompt가 적용되는지(Mi:dm은 기본 system prompt가 있을 수 있음), thinking이 꺼지는지, JSON을 지키는지 본다.
-- **출력 파싱 규칙**: JSON을 못 지킨 출력을 어떻게 처리할지 미리 정한다 (예: 0점 처리, 형식 실패율은 따로 보고).
-- **지표 구현**: C와 Rt는 바로 구현한다. x는 한국어를 지원하는 다국어 NLI 모델을 골라야 한다. α·β·γ를 정하고, 가중치를 바꿔도 결론이 같은지 확인한다.
-- **디코딩 설정**: temperature와 최대 토큰을 정한다. 실행마다 결과가 흔들릴 수 있으므로(LingBench++에서도 개념상 같은 두 설정의 점수가 0.381 vs 0.353으로 달랐다) 같은 조건을 여러 번(예: 3회) 돌린다.
-
-### 3단계. Vanilla 평가 (A)
-
-- 6개 모델 × 50문항 × 반복 횟수. 응답 원문과 점수를 `results/vanilla/{모델 약칭}/`에 저장한다.
-- 유형별·길이별·크기(small vs big)별·라인별(해외 vs 한국) 점수표를 만든다.
-
-### 4단계. 실패 분석 → Action Item 도출 (공동)
-
-- vanilla 응답을 보고 오류를 유형으로 나눈다. 예: 뜻을 지어냄(환각), 글자를 그대로 옮김, 5유형을 겉뜻(칭찬)대로 해석함, 형식 실패.
-- 오류 유형마다 원인을 추정하고, 이를 고칠 방법(= Action Item)을 정한다. 5단계의 방법론 3가지는 여기서 나온 Action Item과 연결돼야 한다.
-
-### 5단계. 방법론 3가지 (B)
-
-4단계 결과에 따라 바뀔 수 있다. 현재 후보:
-
-| 방법 | 내용 | 겨냥하는 실패 |
-|---|---|---|
-| M1. 지식 제공 | 에어비앤비체 규칙서(받침·된소리 변형, 치환 문자표, 표준 발음법의 연음·경음화·비음화, 세로드립)를 system prompt나 검색으로 제공. LingBench++의 Grammar Agent에 해당 | 변형 규칙을 모름 |
-| M2. 규칙 도구 (tool calling) | 자모 분해·조합, 비슷한 모양 문자 되돌리기(r→ㅏ, H→ㅐ, ㉦→ㅅ 등), 띄어쓰기 다시 나누기, 줄 첫 글자 추출 | 글자 단위 조작을 틀림 (토큰 단위로 보기 때문) |
-| M3. 여러 후보 + 종합 | 복원 후보를 여러 개 만들고 Aggregator가 종합 (LingBench++의 Mixture-of-Agents) | 한 번에 낸 답이 불안정함 |
-
-### 6단계. 방법론 단계별 평가 (A)
-
-방법을 하나씩 **누적**해서 붙이고, 단계마다 6개 모델을 다시 평가한다. 단계별 점수 상승이 "Action Item을 실행해 개선했다"는 근거가 된다.
+### 평가 조건 (6단계)
 
 | 조건 | 구성 |
 |---|---|
-| C0 | Vanilla |
-| C1 | + M1 |
-| C2 | + M1 + M2 |
-| C3 | + M1 + M2 + M3 |
+| C0 | vanilla (5절의 지시문 그대로) |
+| C1sg | + M1 |
+| C2sg | + M1 + M2 |
+| C3s | + M1 + M2 + M3 (최종) |
+| C3tvs | C3s + VLM 판독 |
 
-시간이 되면 방법을 하나만 붙인 조건(+M2만, +M3만)도 돌려 각 방법의 단독 효과를 본다.
+- 조건 이름 끝 글자: `s` = 출력 형식 지시, `g` = 루프 재시도(예시가 있는 C3에는 원래 들어 있다), `tv` = 표 + VLM.
+- 모든 조건의 정의는 `src/pipeline.py`의 `CONDITIONS`에 있다. 순서 실험에 쓴 조합(`C0sg`, `m2`, `m3`, `m13`, `m23`)은 `analysis/order_study.md`.
+- 결과: `results/cumulative/run{1,2,3}/<조건>/<모델>/` (`outputs.jsonl` 원응답, `scores.jsonl` 문항별 점수, `meta.json` 실행 설정)
 
-### 7단계. 마무리 (공동)
+### 다시 실행하는 방법
 
-- 최종 결과표·그림, 유형별 개선 폭, 남은 실패 사례
-- 슬라이드 10장
-- README 결과 정리, 저장소 정리
+GPU 노드에서, `requirements.txt`의 환경으로 실행한다.
+
+```bash
+# 모델 하나당 GPU 하나. RUN은 반복 번호. 세로드립 오탐 세트(data/acro_fp.csv)도 함께 돈다
+GPUS="0 1" MODELS="qwen3-14b gemma4-12b" RUN=1 \
+  CONDITIONS=C0,C1sg,C2sg,C3s FP_CONDITIONS=C2sg,C3s bash scripts/run_cumulative.sh
+
+# 채점 (NLI 모델이 GPU를 쓴다)
+python src/metrics.py results/cumulative/run1/C3s
+
+# 3회 평균 ± 표준편차, 순서 실험, 세로드립 판정 규칙 비교
+python3 scripts/analysis/repeat_summary.py results/cumulative C0 C1sg C2sg C3s C3tvs
+python3 scripts/analysis/order_analysis.py results/cumulative C0sg
+python3 scripts/analysis/analyze_acro.py results/cumulative/run1 results/acro_fp/cumulative/run1 C2sg C3s
+```
+
+VLM 판독 결과는 `results/vlm_tool/`에 저장돼 있다. 새 문항을 판독하려면 `src/vlm_reader.py`를 쓴다. 이미지 그리기(`--render-only`)는 한글 폰트가 있는 로그인 노드에서 하고, 판독은 GPU 노드에서 한다.
+
+### 1단계. 데이터셋 적정성 점검 (B, 남은 일)
+
+"50문항이 평가 데이터로 쓸 만한가"를 점검한다.
+
+- **정답 별점 검토**: 초안(`data/DATASET.md` 4절)과 별개로 20개(원문 10 + 5유형 10)에 별점을 따로 매기고, 초안과의 일치도(가중 κ)를 낸다. 다른 곳은 합의해 확정한다.
+- **변형 규칙 일관성**: 각 문항이 자기 유형의 규칙대로 변형됐는지, 다른 유형 규칙이 섞이지 않았는지 확인한다.
+- **사람이 읽을 수 있는지**: 한국어 화자 몇 명에게 일부 문항을 풀게 해 정답률을 본다.
+- **지표가 데이터에 맞는지**: Rt는 "항상 1점"만으로도 0.795가 나온다. 이런 한계를 정리한다.
+- **문항 분석**: 결과가 이미 있다. 모든 모델이 맞히거나 모두 틀리는 문항, 유형별 난이도가 의도대로인지(T4가 가장 어려움: 최종 구성에서도 0.29) 보면 된다.
 
 ## 8. 협업 방법
 
@@ -223,7 +286,7 @@ git push -u origin feat/<작업이름> # GitHub에서 Pull Request를 만들어 
 
 ### 규칙
 
-- **맡은 폴더 위주로 작업한다.** A: `src/`, `configs/`, `scripts/`, `results/` · B: `knowledge/`, `analysis/dataset_audit.md` · 공동: `analysis/`, `README.md`
+- **맡은 폴더 위주로 작업한다.** A: `src/`, `configs/`, `scripts/`, `results/` · B: `knowledge/`, `data/` (새 문항), `analysis/dataset_audit.md` · 공동: `analysis/`, `README.md`
 - **`data/dataset.csv`는 Pull Request로만 바꾼다.** 정답이나 별점을 바꾸면 이전 결과와 비교할 수 없게 되므로, 바꾼 이유를 PR과 변경 기록(11절)에 남긴다.
 - **올리지 않는 것**: 모델 가중치, Hugging Face 캐시, `.env`·토큰, 작업 로그. `.gitignore`에 들어 있다.
 - **로컬 전용 자료**: 과제 공지 사진과 참고 논문 PDF(`docs/`)는 저장소에 없다. 필요하면 따로 주고받는다.
@@ -233,25 +296,54 @@ git push -u origin feat/<작업이름> # GitHub에서 Pull Request를 만들어 
 
 ```
 .
-├── README.md                  # 프로젝트 개요 (이 문서, 계속 갱신)
+├── README.md
+├── requirements.txt
 ├── data/
-│   ├── dataset.csv            # 50문항 통합 데이터 (입력 + 정답 + 메타데이터)
-│   └── DATASET.md             # 데이터셋 설명
-├── src/                       # 코드: 모델 로딩, 추론, 에이전트, 도구, 지표       (A)
-├── configs/                   # 모델·실험 설정, 프롬프트                           (A)
-├── scripts/                   # 실행 스크립트 (GPU 작업 제출 등)                   (A)
-├── knowledge/                 # 에이전트에 줄 참고 자료 (규칙서, 치환표, 예시)      (B)
-├── results/                   # 모델 응답 원문과 점수 (조건 × 모델별)              (A)
-└── analysis/                  # 데이터셋 점검, 결과 분석, 그림·표                  (공동)
+│   ├── dataset.csv                # 50문항 (입력 + 정답 + 메타데이터)
+│   ├── DATASET.md                 # 데이터셋 설명
+│   └── acro_fp.csv                # 세로드립이 아닌 일반 여러 줄 후기 12개 (세로드립 판정 오탐 확인용)
+├── src/
+│   ├── pipeline.py                # [최종] 누적 평가 C0~C3, 모든 조건 정의 (CONDITIONS)
+│   ├── hangul_tools.py            # [최종] M1 문자 정규화 도구 (누설 통제 v2)
+│   ├── vlm_reader.py              # [최종] VLM 판독 (선택 확장)
+│   ├── metrics.py                 # [최종] 채점 Score = 0.4x + 0.4C + 0.2Rt
+│   ├── infer.py, parse.py, reparse.py   # [최종] vanilla 추론, 출력 파싱
+│   ├── agent.py                   # [실험용] 1·2라운드 방법 단독 조건 (results/methods/)
+│   ├── hangul_tools_v1.py         # [실험용] 누설 통제 전 도구
+│   └── experiment_methods.py, method_prompts.py, decode_tools.py, evaluate_method_screening.py
+│                                  # [실험용] 방법 비교 2차 실험 (results/method_screening_v1/)
+├── configs/                       # models.yaml (모델·디코딩), metrics.yaml, prompts/ (vanilla 지시문)
+├── knowledge/
+│   ├── fewshot.json               # [최종] M3 예시 5개 (v2)
+│   ├── ext/confusables.txt        # [최종] Unicode TR39 원본 (M1 표 생성에 사용)
+│   ├── rulebook.md                # 규칙서 (효과가 없어 최종 구성에서 제외)
+│   └── *_v1.*, decoding_grammar.txt   # [실험용] 누설 통제 전 버전, 2차 실험용 문법서
+├── scripts/
+│   ├── run_cumulative.sh          # [최종] 누적 평가 실행
+│   ├── run_models.sh, download_models.sh   # vanilla 실행, 모델 다운로드
+│   ├── analysis/                  # 집계 스크립트 (3회 평균, 순서 실험, 세로드립 규칙 비교, 방법 비교)
+│   └── run_methods.sh, run_method_screening.sh, ...   # [실험용]
+├── results/
+│   ├── cumulative/run{1,2,3}/<조건>/<모델>/   # [최종] 누적 평가
+│   ├── acro_fp/                   # 세로드립 오탐 세트 결과
+│   ├── vlm_tool/                  # VLM 판독 결과 (본 문항, 예시, 오탐 세트)
+│   ├── vanilla/                   # 첫 vanilla 실행
+│   ├── methods/                   # [실험용] 1·2라운드 방법 단독 조건
+│   └── method_screening_v1/       # [실험용] 방법 비교 2차 실험
+└── analysis/                      # 결과 해석 문서 (읽는 순서는 0절)
 ```
 
-빈 폴더는 git이 추적하도록 `.gitkeep`을 넣어 두었다.
+`logs/`(작업 로그)와 `docs/`(과제 공지, 참고 논문 PDF)는 저장소에 올리지 않는다. 결과를 다시 만드는 데 필요한 파일은 모두 위 폴더에 있다.
 
 ## 10. 진행 상황
 
 | 날짜 | 단계 | 내용 |
 |---|---|---|
 | 2026-12-01 | 0 | 준비 완료: 데이터 정리, 저장소 공개, 모델 6개 확정, 입출력 형식·지표 식 결정, collaborator 추가 |
+| 2026-12-01 | 2·3 | 평가 도구 완성, vanilla 6개 모델 평가 (Score 0.301) |
+| 2026-12-01 | 4·5 | 방법 16개 조건 비교 → 최종 3개 선정 (M1 도구, M2 세로드립 판정, M3 예시) |
+| 2026-12-02 | 5·6 | 누설 통제 버전으로 다시 만든 뒤 누적 평가. 출력 형식 결함과 반복 루프 수정, VLM 판독 실험 |
+| 2026-12-02 | 6 | 최종 구성 3회 반복 (C3s 0.618 ± 0.003), 순서 실험(조합 8개 × 3회, Shapley) |
 
 ## 11. 변경 기록
 
@@ -263,6 +355,10 @@ git push -u origin feat/<작업이름> # GitHub에서 Pull Request를 만들어 
 | 2026-12-01 | 정답 별점 초안 입력 (기준: `data/DATASET.md` 4절) |
 | 2026-12-01 | 저장소 이름 KORDA로 결정, GitHub 공개. 모델 확정 (Gemma 4, Qwen3, Mi:dm 2.0 × small / big pool). 입출력 형식 결정 → CSV에서 `question`, `input_prompt` 열 삭제 (지시문은 system prompt로 이동) |
 | 2026-12-01 | thinking 모드는 모든 모델에서 끄기로 확정. 진행 단계(0~7)와 역할 분담(A: 평가, B: 데이터·방법론), 협업 방법 추가 |
+| 2026-12-01 | 지표 가중치 α, β, γ = 0.4, 0.4, 0.2, NLI 모델 `Huffon/klue-roberta-base-nli`로 확정. JSON 파싱 실패는 0점 |
+| 2026-12-02 | 누설 통제: 유사 문자 표를 규칙으로 다시 만들고(TR39·NFKC·모양·가나), 예시에서 벤치마크 문장·문자를 뺌 (v1은 `*_v1`로 보관) |
+| 2026-12-02 | 방법 조건에 출력 형식 지시와 루프 재시도 추가. vanilla 지시문은 그대로 |
+| 2026-12-02 | `logs/`에만 있던 재현 필수 파일을 저장소로 옮김: `knowledge/ext/confusables.txt`, `data/acro_fp.csv`, `results/acro_fp/`, `scripts/analysis/`. README를 현재 상태로 갱신 |
 
 ## 참고문헌
 

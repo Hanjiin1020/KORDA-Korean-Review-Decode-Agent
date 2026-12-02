@@ -11,7 +11,7 @@ M1(문자 정규화 도구), M2(세로드립 판정), M3(예시 5개)의 조합 
 - M1이 없는 조합의 세로드립 판정은 정규화 없이 원문의 줄 첫 글자를 쓴다.
   T5 10문항은 두 방식의 첫 글자가 같아서 결과에 영향이 없다.
 - 결과: `results/cumulative/run{1,2,3}/{C0sg, m2, m3, m13, m23}/`
-- 분석: `python3 logs/order_analysis.py results/cumulative C0sg` (로컬 전용)
+- 분석: `python3 scripts/analysis/order_analysis.py results/cumulative C0sg`
 
 ## 1. 조합별 Score (6개 모델 평균, 3회 평균 ± SD)
 

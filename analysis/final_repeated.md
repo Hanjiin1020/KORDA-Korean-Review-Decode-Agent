@@ -26,7 +26,7 @@
 ### 1-2. VLM을 최종 조합에 추가 (C3tvs)
 
 C3s에 VLM 판독을 도구 출력으로 더했다. 예시 5개도 VLM으로 판독해 같은 형식으로 보여 준다
-(`results/vlm_tool/qwen3vl-8b_fewshot/`). 오탐 세트 12개도 판독했다(`logs/acro_fp/vlm/`).
+(`results/vlm_tool/qwen3vl-8b_fewshot/`). 오탐 세트 12개도 판독했다(`results/vlm_tool/qwen3vl-8b_acro_fp/`).
 run1 결과는 C3s 0.620 → C3tvs 0.640이었다. "짧게" 지시를 더한 C3tvsb는 0.624였다.
 
 ## 2. 최종 사슬 3회 반복 (run1~3)
@@ -99,5 +99,5 @@ C3에서 탐지 수가 작은 것은 예시를 본 모델이 본 답에서 이�
 - **예시(M3)의 순수 효과는 +0.047이다.** 형식 수정 전에는 +0.092로 보였지만, 그중 절반가량은 문체 교정이었다.
 - **T4(복합)는 최종 구성에서도 0.29다.** 가장 개선 여지가 큰 유형으로 남는다.
 
-결과 경로: `results/cumulative/run{1,2,3}/{C0,C1sg,C2sg,C3s,C3tvs}/`, 오탐 세트 `logs/acro_fp/cumulative/run{1,2,3}/`.
-집계: `python3 logs/repeat_summary.py results/cumulative C0 C1sg C2sg C3s C3tvs` (로컬 전용).
+결과 경로: `results/cumulative/run{1,2,3}/{C0,C1sg,C2sg,C3s,C3tvs}/`, 오탐 세트 `results/acro_fp/cumulative/run{1,2,3}/`.
+집계: `python3 scripts/analysis/repeat_summary.py results/cumulative C0 C1sg C2sg C3s C3tvs`.

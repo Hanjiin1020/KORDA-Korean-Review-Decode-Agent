@@ -1,0 +1,16 @@
+{
+  "vlm": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt_version": "v1",
+  "prompt": "This image shows a guest review of an accommodation, written in deliberately distorted Korean. Some Korean letters may be replaced by look-alike characters from other scripts or symbols, and some syllables may be written as separate letters.\nTranscribe the text the way a Korean reader would read it: write each character as the Korean letter it looks like, and join separated letters into syllables. Keep the line breaks. Do not fix spelling, do not paraphrase, do not translate.\nOutput only the transcription.",
+  "repetition_penalty": 1.0,
+  "images": "logs/acro_fp/vlm/images",
+  "font": "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc",
+  "font_size": 40,
+  "missing_glyphs": {},
+  "data": "logs/acro_fp/acro_fp.csv",
+  "vllm": "0.24.0",
+  "time_s": 60.1,
+  "host": "n105.hpc",
+  "finished_at": "2026-12-02T09:51:09"
+}

@@ -1,0 +1,44 @@
+{
+  "model": "qwen3-8b",
+  "hf_id": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "condition": "m2",
+  "parts": [
+    "acro",
+    "guard",
+    "style"
+  ],
+  "style_note": "\n\nFor \"decoded\": restore the review exactly as the guest meant to write it. Undo only the distortion; keep the guest's own words, word order, sentence endings and level of politeness. Do not summarize, paraphrase or add anything. Write \"decoded\" in Korean only, without a translation, notes or comments in parentheses.",
+  "brief_note": null,
+  "run": 3,
+  "seed": 2,
+  "acro": {
+    "min_lines": 3,
+    "gap": 2
+  },
+  "guard_repetition_penalty": 1.15,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 1024,
+    "seed": 0
+  },
+  "engine": {
+    "dtype": "bfloat16",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.85,
+    "enforce_eager": true
+  },
+  "n_items": 12,
+  "data": "logs/acro_fp/acro_fp.csv",
+  "vllm": "0.24.0",
+  "git_commit": "e44a54a",
+  "host": "n103.hpc",
+  "cuda_visible_devices": "2",
+  "time_load_s": 23.0,
+  "time_generate_s": 8.9,
+  "finished_at": "2026-12-02T11:45:12"
+}

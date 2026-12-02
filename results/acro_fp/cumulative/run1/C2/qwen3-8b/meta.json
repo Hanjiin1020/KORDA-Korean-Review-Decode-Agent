@@ -1,0 +1,41 @@
+{
+  "model": "qwen3-8b",
+  "hf_id": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "condition": "C2",
+  "parts": [
+    "acro",
+    "tool"
+  ],
+  "run": 1,
+  "seed": 0,
+  "acro": {
+    "min_lines": 3,
+    "gap": 2
+  },
+  "guard_repetition_penalty": 1.15,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 1024,
+    "seed": 0
+  },
+  "engine": {
+    "dtype": "bfloat16",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.85,
+    "enforce_eager": true
+  },
+  "n_items": 12,
+  "data": "logs/acro_fp/acro_fp.csv",
+  "vllm": "0.24.0",
+  "git_commit": "e44a54a",
+  "host": "n103.hpc",
+  "cuda_visible_devices": "2",
+  "time_load_s": 22.1,
+  "time_generate_s": 8.4,
+  "finished_at": "2026-12-02T00:35:23"
+}

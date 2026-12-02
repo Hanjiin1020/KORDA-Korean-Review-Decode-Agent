@@ -15,7 +15,7 @@
 > guest's own words, word order, sentence endings and level of politeness. Do not summarize, paraphrase or add
 > anything. Write "decoded" in Korean only, without a translation, notes or comments in parentheses.
 
-특정 어미(해요체 등)나 벤치마크 문장은 이름으로 쓰지 않았다. 결과는 `results/cumulative/run1/<C>s/`, 세로드립 오탐 세트는 `logs/acro_fp/cumulative/run1/C2s, C3s`에 있다.
+특정 어미(해요체 등)나 벤치마크 문장은 이름으로 쓰지 않았다. 결과는 `results/cumulative/run1/<C>s/`, 세로드립 오탐 세트는 `results/acro_fp/cumulative/run1/C2s, C3s`에 있다.
 
 ## 결과 (6개 모델 평균, 1회 실행)
 
