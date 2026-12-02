@@ -1,0 +1,50 @@
+{
+  "model": "qwen3-14b",
+  "hf_id": "Qwen/Qwen3-14B",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "condition": "C3s",
+  "parts": [
+    "acro",
+    "fewshot",
+    "style",
+    "tool"
+  ],
+  "style_note": "\n\nFor \"decoded\": restore the review exactly as the guest meant to write it. Undo only the distortion; keep the guest's own words, word order, sentence endings and level of politeness. Do not summarize, paraphrase or add anything. Write \"decoded\" in Korean only, without a translation, notes or comments in parentheses.",
+  "brief_note": null,
+  "run": 3,
+  "seed": 2,
+  "acro": {
+    "min_lines": 3,
+    "gap": 2
+  },
+  "guard_repetition_penalty": 1.15,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "chat_template_file": null,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 1024,
+    "seed": 0
+  },
+  "engine": {
+    "dtype": "bfloat16",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.85,
+    "enforce_eager": true
+  },
+  "n_items": 50,
+  "data": "data/v3/dataset_v3.csv",
+  "fewshot": "knowledge/fewshot_v3.json",
+  "system_raw": false,
+  "tool_variant": "fallback_only",
+  "tool_table_size": 476,
+  "vllm": "0.24.0",
+  "git_commit": "2124448",
+  "host": "n081.hpc",
+  "cuda_visible_devices": "0",
+  "time_load_s": 26.9,
+  "time_generate_s": 20.3,
+  "finished_at": "2026-12-02T22:07:57"
+}
