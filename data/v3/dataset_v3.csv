@@ -1,0 +1,122 @@
+idx,id,type,type_name_ko,type_name_en,transform_ops,transform_desc,length,n_gold_sentences,source_id,n_lines,obfuscated_text,answer_kind,gold_answer,gold_nospace,gold_len_nospace,obf_len_nospace,n_hangul_syllables,n_compat_jamo,n_lookalike_chars,lookalike_chars_used,spacing,surface_cer,surface_sentiment,true_sentiment,aspect,trap_line,gold_label,gold_polarity,gold_rating
+1,T1-01,1,받침·발음 변형,batchim_pronunciation,batchim_alter|tensification|vowel_alter,"겹받침·없는 받침 추가, 된소리(ㅆㄸㅉㄲ)화, 모음 변경(ㅜ→ㅠ 등). 띄어쓰기 유지",long,2,P01,1,빵잉 넒꼬 쩡맒 깨끚햇써요. 따음엤또 꼮 따씨 옿꼬 씦엏요.,original_restoration,방이 넓고 정말 깨끗했어요. 다음에도 꼭 다시 오고 싶어요.,방이넓고정말깨끗했어요.다음에도꼭다시오고싶어요.,25,25,23,0,0,,kept,0.76,positive,positive,room_cleanliness|revisit,,1,호,5
+2,T1-02,1,받침·발음 변형,batchim_pronunciation,batchim_alter|tensification|vowel_alter,"겹받침·없는 받침 추가, 된소리(ㅆㄸㅉㄲ)화, 모음 변경(ㅜ→ㅠ 등). 띄어쓰기 유지",long,2,P02,1,홋쓰틓가 칁쩔핡께 맜찝또 앓렸쭤써요. 떡뿐엒 엮행잉 훯씬 쯜꺼웟써요.,original_restoration,호스트가 친절하게 맛집도 알려줬어요. 덕분에 여행이 훨씬 즐거웠어요.,호스트가친절하게맛집도알려줬어요.덕분에여행이훨씬즐거웠어요.,31,31,29,0,0,,kept,0.7742,positive,positive,host_kindness,,1,호,5
+3,T1-03,1,받침·발음 변형,batchim_pronunciation,batchim_alter|tensification|vowel_alter,"겹받침·없는 받침 추가, 된소리(ㅆㄸㅉㄲ)화, 모음 변경(ㅜ→ㅠ 등). 띄어쓰기 유지",long,2,P03,1,칢때갉 펺햇써 맺잃 풐 짰써요. 챵밖읁롷 뽀잉눈 빠따 풍꼉또 쵧꼬엿써요.,original_restoration,침대가 편해서 매일 푹 잤어요. 창밖으로 보이는 바다 풍경도 최고였어요.,침대가편해서매일푹잤어요.창밖으로보이는바다풍경도최고였어요.,31,31,29,0,0,,kept,0.8065,positive,positive,bed_comfort|view,,1,호,5
+4,T1-04,1,받침·발음 변형,batchim_pronunciation,batchim_alter|tensification|vowel_alter,"겹받침·없는 받침 추가, 된소리(ㅆㄸㅉㄲ)화, 모음 변경(ㅜ→ㅠ 등). 띄어쓰기 유지",long,2,P04,1,엮엒써 깕깎웟써 따닚끼 펹햇써요. 쮸볁엙 펺읫쩜또 잇써써 쫗앗써요.,original_restoration,역에서 가까워서 다니기 편했어요. 주변에 편의점도 있어서 좋았어요.,역에서가까워서다니기편했어요.주변에편의점도있어서좋았어요.,30,30,28,0,0,,kept,0.8667,positive,positive,location,,1,호,5
+5,T1-05,1,받침·발음 변형,batchim_pronunciation,batchim_alter|tensification|vowel_alter,"겹받침·없는 받침 추가, 된소리(ㅆㄸㅉㄲ)화, 모음 변경(ㅜ→ㅠ 등). 띄어쓰기 유지",long,2,P05,1,샂짊뽀따 씰쪠 빵잉 떠 옛뻣써요. 깕껵또 쩌렶햇써 칁꾸듫핝테 츄쳕햇써요.,original_restoration,사진보다 실제 방이 더 예뻤어요. 가격도 저렴해서 친구들한테 추천했어요.,사진보다실제방이더예뻤어요.가격도저렴해서친구들한테추천했어요.,32,32,30,0,0,,kept,0.8438,positive,positive,listing_match|value_for_money|recommend,,1,호,5
+6,T1-06,1,받침·발음 변형,batchim_pronunciation,batchim_alter|tensification|vowel_alter,"겹받침·없는 받침 추가, 된소리(ㅆㄸㅉㄲ)화, 모음 변경(ㅜ→ㅠ 등). 띄어쓰기 유지",long,2,S06,1,칢때 씨틓에 멂리캌락이 끄댸로 잇썻써요. 쳥쏘륿 젆혀 앉 핝 껏 깥아요.,original_restoration,침대 시트에 머리카락이 그대로 있었어요. 청소를 전혀 안 한 것 같아요.,침대시트에머리카락이그대로있었어요.청소를전혀안한것같아요.,30,30,28,0,0,,kept,0.6333,negative,negative,cleanliness,,0,불호,1
+7,T1-07,1,받침·발음 변형,batchim_pronunciation,batchim_alter|tensification|vowel_alter,"겹받침·없는 받침 추가, 된소리(ㅆㄸㅉㄲ)화, 모음 변경(ㅜ→ㅠ 등). 띄어쓰기 유지",long,2,S07,1,엒어컨잉 꼬짱 낫써 밦쌔 떠웟써요. 홋쓰틓한테 맕햇는데 꼬쳐쥬찌또 않앗써요.,original_restoration,에어컨이 고장 나서 밤새 더웠어요. 호스트한테 말했는데 고쳐주지도 않았어요.,에어컨이고장나서밤새더웠어요.호스트한테말했는데고쳐주지도않았어요.,34,34,32,0,0,,kept,0.6471,negative,negative,facility_aircon|host_response,,0,불호,1
+8,T1-08,1,받침·발음 변형,batchim_pronunciation,batchim_alter|tensification|vowel_alter,"겹받침·없는 받침 추가, 된소리(ㅆㄸㅉㄲ)화, 모음 변경(ㅜ→ㅠ 등). 띄어쓰기 유지",long,2,S08,1,엮에써 껋엇써 씹 뿐이랅꼬 햇는데 씰쩨롷는 쌈씹 뿐 껄렷써요. 윛치 썰몡이 왆젼히 꺼짓맕이에요.,original_restoration,역에서 걸어서 십 분이라고 했는데 실제로는 삼십 분 걸렸어요. 위치 설명이 완전히 거짓말이에요.,역에서걸어서십분이라고했는데실제로는삼십분걸렸어요.위치설명이완전히거짓말이에요.,41,41,39,0,0,,kept,0.6341,negative,negative,location_misleading,,0,불호,1
+9,T1-09,1,받침·발음 변형,batchim_pronunciation,batchim_alter|tensification|vowel_alter,"겹받침·없는 받침 추가, 된소리(ㅆㄸㅉㄲ)화, 모음 변경(ㅜ→ㅠ 등). 띄어쓰기 유지",long,2,S09,1,쳬큵인 씨갅이 찌낫는데또 빵에 뜰어갉 쑤 없엇써요. 뚜 씨갅이낙 밖에써 끼따렷써요.,original_restoration,체크인 시간이 지났는데도 방에 들어갈 수 없었어요. 두 시간이나 밖에서 기다렸어요.,체크인시간이지났는데도방에들어갈수없었어요.두시간이나밖에서기다렸어요.,36,36,34,0,0,,kept,0.6111,negative,negative,checkin,,0,불호,1
+10,T1-10,1,받침·발음 변형,batchim_pronunciation,batchim_alter|tensification|vowel_alter,"겹받침·없는 받침 추가, 된소리(ㅆㄸㅉㄲ)화, 모음 변경(ㅜ→ㅠ 등). 띄어쓰기 유지",long,2,S10,1,확짱싫에 꼶팡잉가 깍뜩햇써요. 똔이 넒뮤 앆까웟써 딿른 쌂람뜰은 쩔때 갉찌 맟쎄요.,original_restoration,화장실에 곰팡이가 가득했어요. 돈이 너무 아까워서 다른 사람들은 절대 가지 마세요.,화장실에곰팡이가가득했어요.돈이너무아까워서다른사람들은절대가지마세요.,36,36,34,0,0,,kept,0.6667,negative,negative,cleanliness_mold|value_for_money,,0,불호,1
+11,T2-01,2,한글·다른 문자 혼합,char_mixing,jamo_decompose|lookalike_substitution,"음절을 자모로 풀고 일부 자모를 모양이 비슷한 문자로 치환(ㅏ→r, ㅐ→H, ㅣ→i/l, ㅗ→º, 시→㉦ㅣ, 요→ょ). 띄어쓰기 유지",long,2,P01,1,ㅂrㅇ이 넓ㄱ⊥ 정말 ㄲHㄲㅡㅅㅎHㅆ어ㅇ⫫. ㄷrㅇㅡㅁ에ㄷ⊥ 꼭 ㄷr㉦ㅣ ㅇ⊥ㄱ⊥ 싶어ㅇ⫫.,original_restoration,방이 넓고 정말 깨끗했어요. 다음에도 꼭 다시 오고 싶어요.,방이넓고정말깨끗했어요.다음에도꼭다시오고싶어요.,25,43,9,20,12,Hr⊥⫫㉦,kept,1,positive,positive,room_cleanliness|revisit,,1,호,5
+12,T2-02,2,한글·다른 문자 혼합,char_mixing,jamo_decompose|lookalike_substitution,"음절을 자모로 풀고 일부 자모를 모양이 비슷한 문자로 치환(ㅏ→r, ㅐ→H, ㅣ→i/l, ㅗ→º, 시→㉦ㅣ, 요→ょ). 띄어쓰기 유지",long,2,P02,1,ㅎ⊥스트ㄱr 친절ㅎrㄱㅔ 맛집ㄷ⊥ ㅇrㄹ려줬어ㅇ⫫. 덕분에 ㅇㅕㅎHㅇ이 훨씬 즐ㄱㅓ웠어ㅇ⫫.,original_restoration,호스트가 친절하게 맛집도 알려줬어요. 덕분에 여행이 훨씬 즐거웠어요.,호스트가친절하게맛집도알려줬어요.덕분에여행이훨씬즐거웠어요.,31,44,18,16,8,Hr⊥⫫,kept,0.7742,positive,positive,host_kindness,,1,호,5
+13,T2-03,2,한글·다른 문자 혼합,char_mixing,jamo_decompose|lookalike_substitution,"음절을 자모로 풀고 일부 자모를 모양이 비슷한 문자로 치환(ㅏ→r, ㅐ→H, ㅣ→i/l, ㅗ→º, 시→㉦ㅣ, 요→ょ). 띄어쓰기 유지",long,2,P03,1,침ㄷHㄱr 편ㅎH서 ㅁHㅇiㄹ 푹 잤어ㅇ⫫. 창밖으로 ㅂ⊥이는 ㅂrㄷr 풍경ㄷ⊥ 최ㄱ⊥였어ㅇ⫫.,original_restoration,침대가 편해서 매일 푹 잤어요. 창밖으로 보이는 바다 풍경도 최고였어요.,침대가편해서매일푹잤어요.창밖으로보이는바다풍경도최고였어요.,31,44,17,13,12,Hir⊥⫫,kept,0.8065,positive,positive,bed_comfort|view,,1,호,5
+14,T2-04,2,한글·다른 문자 혼합,char_mixing,jamo_decompose|lookalike_substitution,"음절을 자모로 풀고 일부 자모를 모양이 비슷한 문자로 치환(ㅏ→r, ㅐ→H, ㅣ→i/l, ㅗ→º, 시→㉦ㅣ, 요→ょ). 띄어쓰기 유지",long,2,P04,1,역에서 ㄱrㄲr워서 ㄷrㄴiㄱi 편ㅎHㅆ어ㅇ⫫. 주변에 편의점ㄷ⊥ 있어서 ㅈ⊥ㅎ았어ㅇ⫫.,original_restoration,역에서 가까워서 다니기 편했어요. 주변에 편의점도 있어서 좋았어요.,역에서가까워서다니기편했어요.주변에편의점도있어서좋았어요.,30,42,18,12,10,Hir⊥⫫,kept,0.7333,positive,positive,location,,1,호,5
+15,T2-05,2,한글·다른 문자 혼합,char_mixing,jamo_decompose|lookalike_substitution,"음절을 자모로 풀고 일부 자모를 모양이 비슷한 문자로 치환(ㅏ→r, ㅐ→H, ㅣ→i/l, ㅗ→º, 시→㉦ㅣ, 요→ょ). 띄어쓰기 유지",long,2,P05,1,ㅅr진ㅂ⊥ㄷr ㉦ㅣㄹ제 ㅂrㅇ이 ㄷㅓ 예뻤어ㅇ⫫. ㄱr격ㄷ⊥ ㅈㅓ렴ㅎH서 친구들ㅎrㄴ테 ㅊㅜ천ㅎHㅆ어ㅇ⫫.,original_restoration,사진보다 실제 방이 더 예뻤어요. 가격도 저렴해서 친구들한테 추천했어요.,사진보다실제방이더예뻤어요.가격도저렴해서친구들한테추천했어요.,32,51,15,22,12,Hr⊥⫫㉦,kept,1,positive,positive,listing_match|value_for_money|recommend,,1,호,5
+16,T2-06,2,한글·다른 문자 혼합,char_mixing,jamo_decompose|lookalike_substitution,"음절을 자모로 풀고 일부 자모를 모양이 비슷한 문자로 치환(ㅏ→r, ㅐ→H, ㅣ→i/l, ㅗ→º, 시→㉦ㅣ, 요→ょ). 띄어쓰기 유지",long,2,S06,1,침ㄷH ㉦ㅣ트에 머리ㅋr락이 ㄱㅡㄷH로 있었어ㅇ⫫. 청ㅅ⊥를 전혀 ㅇrㄴ ㅎrㄴ 것 같ㅇrㅇ⫫.,original_restoration,침대 시트에 머리카락이 그대로 있었어요. 청소를 전혀 안 한 것 같아요.,침대시트에머리카락이그대로있었어요.청소를전혀안한것같아요.,30,43,17,14,10,Hr⊥⫫㉦,kept,0.8,negative,negative,cleanliness,,0,불호,1
+17,T2-07,2,한글·다른 문자 혼합,char_mixing,jamo_decompose|lookalike_substitution,"음절을 자모로 풀고 일부 자모를 모양이 비슷한 문자로 치환(ㅏ→r, ㅐ→H, ㅣ→i/l, ㅗ→º, 시→㉦ㅣ, 요→ょ). 띄어쓰기 유지",long,2,S07,1,에어컨이 ㄱ⊥장 ㄴr서 밤ㅅH 더웠어ㅇ⫫. ㅎ⊥스트ㅎrㄴ테 말ㅎHㅆ는데 ㄱ⊥쳐주ㅈi도 않았어ㅇ⫫.,original_restoration,에어컨이 고장 나서 밤새 더웠어요. 호스트한테 말했는데 고쳐주지도 않았어요.,에어컨이고장나서밤새더웠어요.호스트한테말했는데고쳐주지도않았어요.,34,46,22,12,10,Hir⊥⫫,kept,0.6471,negative,negative,facility_aircon|host_response,,0,불호,1
+18,T2-08,2,한글·다른 문자 혼합,char_mixing,jamo_decompose|lookalike_substitution,"음절을 자모로 풀고 일부 자모를 모양이 비슷한 문자로 치환(ㅏ→r, ㅐ→H, ㅣ→i/l, ㅗ→º, 시→㉦ㅣ, 요→ょ). 띄어쓰기 유지",long,2,S08,1,역에서 걸어서 십 분이라ㄱ⊥ ㅎHㅆ는데 ㉦ㅣㄹ제로는 ㅅrㅁ십 분 걸렸어ㅇ⫫. 위ㅊi 설명이 와ㄴ전ㅎi ㄱㅓ짓말이에ㅇ⫫.,original_restoration,역에서 걸어서 십 분이라고 했는데 실제로는 삼십 분 걸렸어요. 위치 설명이 완전히 거짓말이에요.,역에서걸어서십분이라고했는데실제로는삼십분걸렸어요.위치설명이완전히거짓말이에요.,41,54,30,14,8,Hir⊥⫫㉦,kept,0.561,negative,negative,location_misleading,,0,불호,1
+19,T2-09,2,한글·다른 문자 혼합,char_mixing,jamo_decompose|lookalike_substitution,"음절을 자모로 풀고 일부 자모를 모양이 비슷한 문자로 치환(ㅏ→r, ㅐ→H, ㅣ→i/l, ㅗ→º, 시→㉦ㅣ, 요→ょ). 띄어쓰기 유지",long,2,S09,1,ㅊㅔ크인 ㉦ㅣ간이 ㅈi났는데도 ㅂrㅇ에 들어ㄱrㄹ 수 없었어ㅇ⫫. 두 ㉦ㅣ간이ㄴr 밖에서 ㄱi다렸어ㅇ⫫.,original_restoration,체크인 시간이 지났는데도 방에 들어갈 수 없었어요. 두 시간이나 밖에서 기다렸어요.,체크인시간이지났는데도방에들어갈수없었어요.두시간이나밖에서기다렸어요.,36,48,24,13,9,ir⫫㉦,kept,0.6111,negative,negative,checkin,,0,불호,1
+20,T2-10,2,한글·다른 문자 혼합,char_mixing,jamo_decompose|lookalike_substitution,"음절을 자모로 풀고 일부 자모를 모양이 비슷한 문자로 치환(ㅏ→r, ㅐ→H, ㅣ→i/l, ㅗ→º, 시→㉦ㅣ, 요→ょ). 띄어쓰기 유지",long,2,S10,1,ㅎㅘㅈrㅇ㉦ㅣㄹ에 곰팡이ㄱr ㄱr득ㅎHㅆ어ㅇ⫫. 돈이 ㄴㅓ무 ㅇr까워서 ㄷr른 ㅅr람들은 절ㄷH ㄱrㅈi ㅁr세ㅇ⫫.,original_restoration,화장실에 곰팡이가 가득했어요. 돈이 너무 아까워서 다른 사람들은 절대 가지 마세요.,화장실에곰팡이가가득했어요.돈이너무아까워서다른사람들은절대가지마세요.,36,55,18,21,14,Hir⫫㉦,kept,0.9722,negative,negative,cleanliness_mold|value_for_money,,0,불호,1
+21,T3-01,3,음절 경계 바꾸기,resegmentation,phonetic_spelling|resegmentation,소리 나는 대로 표기(연음·경음화·비음화) + 띄어쓰기 위치 이동,long,2,P01,1,방이널 꼬정말깨 끄태써요. 다으 메도꼭다 시오고시퍼요.,original_restoration,방이 넓고 정말 깨끗했어요. 다음에도 꼭 다시 오고 싶어요.,방이넓고정말깨끗했어요.다음에도꼭다시오고싶어요.,25,25,23,0,0,,shifted,0.36,positive,positive,room_cleanliness|revisit,,1,호,5
+22,T3-02,3,음절 경계 바꾸기,resegmentation,phonetic_spelling|resegmentation,소리 나는 대로 표기(연음·경음화·비음화) + 띄어쓰기 위치 이동,long,2,P02,1,호스트 가친저라 게맏찝또 알려줘써요. 덕뿌 네여행 이훨씬즐 거워써요.,original_restoration,호스트가 친절하게 맛집도 알려줬어요. 덕분에 여행이 훨씬 즐거웠어요.,호스트가친절하게맛집도알려줬어요.덕분에여행이훨씬즐거웠어요.,31,31,29,0,0,,shifted,0.3548,positive,positive,host_kindness,,1,호,5
+23,T3-03,3,음절 경계 바꾸기,resegmentation,phonetic_spelling|resegmentation,소리 나는 대로 표기(연음·경음화·비음화) + 띄어쓰기 위치 이동,long,2,P03,1,침대 가펴내 서매일푹 자써요. 창바 끄로보이 는바다풍 경도최고 여써요.,original_restoration,침대가 편해서 매일 푹 잤어요. 창밖으로 보이는 바다 풍경도 최고였어요.,침대가편해서매일푹잤어요.창밖으로보이는바다풍경도최고였어요.,31,31,29,0,0,,shifted,0.2581,positive,positive,bed_comfort|view,,1,호,5
+24,T3-04,3,음절 경계 바꾸기,resegmentation,phonetic_spelling|resegmentation,소리 나는 대로 표기(연음·경음화·비음화) + 띄어쓰기 위치 이동,long,2,P04,1,여게 서가까워 서다니기펴 내써요. 주벼 네펴니점 도이써 서조아써요.,original_restoration,역에서 가까워서 다니기 편했어요. 주변에 편의점도 있어서 좋았어요.,역에서가까워서다니기편했어요.주변에편의점도있어서좋았어요.,30,30,28,0,0,,shifted,0.4667,positive,positive,location,,1,호,5
+25,T3-05,3,음절 경계 바꾸기,resegmentation,phonetic_spelling|resegmentation,소리 나는 대로 표기(연음·경음화·비음화) + 띄어쓰기 위치 이동,long,2,P05,1,사진 보다실쩨 방이더예 뻐써요. 가격 또저려매 서친구들 한테추처 내써요.,original_restoration,사진보다 실제 방이 더 예뻤어요. 가격도 저렴해서 친구들한테 추천했어요.,사진보다실제방이더예뻤어요.가격도저렴해서친구들한테추천했어요.,32,32,30,0,0,,shifted,0.2812,positive,positive,listing_match|value_for_money|recommend,,1,호,5
+26,T3-06,3,음절 경계 바꾸기,resegmentation,phonetic_spelling|resegmentation,소리 나는 대로 표기(연음·경음화·비음화) + 띄어쓰기 위치 이동,long,2,S06,1,침대시 트에머리 카라기그 대로이써써요. 청소를저 녀안한 걷가타요.,original_restoration,침대 시트에 머리카락이 그대로 있었어요. 청소를 전혀 안 한 것 같아요.,침대시트에머리카락이그대로있었어요.청소를전혀안한것같아요.,30,30,28,0,0,,shifted,0.3333,negative,negative,cleanliness,,0,불호,1
+27,T3-07,3,음절 경계 바꾸기,resegmentation,phonetic_spelling|resegmentation,소리 나는 대로 표기(연음·경음화·비음화) + 띄어쓰기 위치 이동,long,2,S07,1,에어커 니고장나 서밤새더 워써요. 호스트 한테마 랜는데고 처주지도아 나써요.,original_restoration,에어컨이 고장 나서 밤새 더웠어요. 호스트한테 말했는데 고쳐주지도 않았어요.,에어컨이고장나서밤새더웠어요.호스트한테말했는데고쳐주지도않았어요.,34,34,32,0,0,,shifted,0.2941,negative,negative,facility_aircon|host_response,,0,불호,1
+28,T3-08,3,음절 경계 바꾸기,resegmentation,phonetic_spelling|resegmentation,소리 나는 대로 표기(연음·경음화·비음화) + 띄어쓰기 위치 이동,long,2,S08,1,여게서거 러서십 부니라 고핸는데실 제로는삼 십분걸 려써요. 위치설 명이완 전히거 진마리에요.,original_restoration,역에서 걸어서 십 분이라고 했는데 실제로는 삼십 분 걸렸어요. 위치 설명이 완전히 거짓말이에요.,역에서걸어서십분이라고했는데실제로는삼십분걸렸어요.위치설명이완전히거짓말이에요.,41,41,39,0,0,,shifted,0.2927,negative,negative,location_misleading,,0,불호,1
+29,T3-09,3,음절 경계 바꾸기,resegmentation,phonetic_spelling|resegmentation,소리 나는 대로 표기(연음·경음화·비음화) + 띄어쓰기 위치 이동,long,2,S09,1,체크 인시가니지 난는데도방 에드러갈쑤 업써써요. 두시 가니나바 께서기다 려써요.,original_restoration,체크인 시간이 지났는데도 방에 들어갈 수 없었어요. 두 시간이나 밖에서 기다렸어요.,체크인시간이지났는데도방에들어갈수없었어요.두시간이나밖에서기다렸어요.,36,36,34,0,0,,shifted,0.4167,negative,negative,checkin,,0,불호,1
+30,T3-10,3,음절 경계 바꾸기,resegmentation,phonetic_spelling|resegmentation,소리 나는 대로 표기(연음·경음화·비음화) + 띄어쓰기 위치 이동,long,2,S10,1,화장시 레곰팡이 가가드 캐써요. 도니너 무아까 워서다른사 람드른절 때가지마 세요.,original_restoration,화장실에 곰팡이가 가득했어요. 돈이 너무 아까워서 다른 사람들은 절대 가지 마세요.,화장실에곰팡이가가득했어요.돈이너무아까워서다른사람들은절대가지마세요.,36,36,34,0,0,,shifted,0.2778,negative,negative,cleanliness_mold|value_for_money,,0,불호,1
+31,T4-01,4,음절 경계 + 문자 혼합 + 받침 변형,combined,phonetic_spelling|resegmentation|jamo_decompose|lookalike_substitution|batchim_alter|tensification,3유형에 2유형 문자 혼합과 1유형 받침·된소리 변형을 함께 적용,long,2,P01,1,빵ㅇl널 ㄲ⊥정맒ㄲH 끄ㅌHㅆㅓㅇ⫫. ㄷrㅇㅡ 메ㄷ⊥꼮ㄸr ㅆiㅇ⊥ㄲ⊥씨퍼ㅇ⫫.,original_restoration,방이 넓고 정말 깨끗했어요. 다음에도 꼭 다시 오고 싶어요.,방이넓고정말깨끗했어요.다음에도꼭다시오고싶어요.,25,39,9,16,12,Hilr⊥⫫,shifted,1,positive,positive,room_cleanliness|revisit,,1,호,5
+32,T4-02,4,음절 경계 + 문자 혼합 + 받침 변형,combined,phonetic_spelling|resegmentation|jamo_decompose|lookalike_substitution|batchim_alter|tensification,3유형에 2유형 문자 혼합과 1유형 받침·된소리 변형을 함께 적용,long,2,P02,1,ㅎ⊥쓰틓 ㄱr칁저ㄹr ㄱㅔ맏찝또 ㅇrㄹ려쭤ㅆㅓㅇ⫫. 떡뿌 ㄴㅔㅇㅕㅎHㅇ ㅇi훯씬쯜 ㄱㅓ워ㅆㅓㅇ⫫.,original_restoration,호스트가 친절하게 맛집도 알려줬어요. 덕분에 여행이 훨씬 즐거웠어요.,호스트가친절하게맛집도알려줬어요.덕분에여행이훨씬즐거웠어요.,31,47,15,22,8,Hir⊥⫫,shifted,1,positive,positive,host_kindness,,1,호,5
+33,T4-03,4,음절 경계 + 문자 혼합 + 받침 변형,combined,phonetic_spelling|resegmentation|jamo_decompose|lookalike_substitution|batchim_alter|tensification,3유형에 2유형 문자 혼합과 1유형 받침·된소리 변형을 함께 적용,long,2,P03,1,칢ㄸH ㄱr펴ㄴH ㅆㅓㅁHㅇlㄹ풐 ㅈrㅆㅓㅇ⫫. 챵ㅂr 끄롷ㅂ⊥ㅇi 눈ㅂrㄷr풍 꼉ㄷ⊥쵧ㄲ⊥ ㅇㅕㅆㅓㅇ⫫.,original_restoration,침대가 편해서 매일 푹 잤어요. 창밖으로 보이는 바다 풍경도 최고였어요.,침대가편해서매일푹잤어요.창밖으로보이는바다풍경도최고였어요.,31,51,10,24,15,Hilr⊥⫫,shifted,1,positive,positive,bed_comfort|view,,1,호,5
+34,T4-04,4,음절 경계 + 문자 혼합 + 받침 변형,combined,phonetic_spelling|resegmentation|jamo_decompose|lookalike_substitution|batchim_alter|tensification,3유형에 2유형 문자 혼합과 1유형 받침·된소리 변형을 함께 적용,long,2,P04,1,엮ㄱㅔ ㅆㅓㄱrㄲr웟 ㅆㅓㄷrㄴlㄲi펴 ㄴHㅆㅓㅇ⫫. 쮸볘 ㄴㅔ폈ㄴl쩜 ㄷ⊥ㅇiㅆㅓ ㅆㅓㅈ⊥ㅇrㅆㅓㅇ⫫.,original_restoration,역에서 가까워서 다니기 편했어요. 주변에 편의점도 있어서 좋았어요.,역에서가까워서다니기편했어요.주변에편의점도있어서좋았어요.,30,51,7,29,13,Hilr⊥⫫,shifted,1,positive,positive,location,,1,호,5
+35,T4-05,4,음절 경계 + 문자 혼합 + 받침 변형,combined,phonetic_spelling|resegmentation|jamo_decompose|lookalike_substitution|batchim_alter|tensification,3유형에 2유형 문자 혼합과 1유형 받침·된소리 변형을 함께 적용,long,2,P05,1,샂짊 ㅂ⊥ㄷr씰ㅉㅔ 빵ㅇlㄸㅓ옛 뻐ㅆㅓㅇ⫫. ㄱr껵 또ㅈㅓ려ㅁH ㅆㅓ칁ㄱㅜ듫 ㅎrㄴ테ㅊㅜㅊㅓ ㄴHㅆㅓㅇ⫫.,original_restoration,사진보다 실제 방이 더 예뻤어요. 가격도 저렴해서 친구들한테 추천했어요.,사진보다실제방이더예뻤어요.가격도저렴해서친구들한테추천했어요.,32,51,12,28,9,Hlr⊥⫫,shifted,1,positive,positive,listing_match|value_for_money|recommend,,1,호,5
+36,T4-06,4,음절 경계 + 문자 혼합 + 받침 변형,combined,phonetic_spelling|resegmentation|jamo_decompose|lookalike_substitution|batchim_alter|tensification,3유형에 2유형 문자 혼합과 1유형 받침·된소리 변형을 함께 적용,long,2,S06,1,칢ㄸH㉦ㅣ 틓에멂리 ㅋrㄹr기끄 ㄷH로ㅇlㅆㅓㅆㅓㅇ⫫. 쳥ㅆ⊥를ㅈㅓ 녀ㅇrㄴ핝 걷ㄱrㅌrㅇ⫫.,original_restoration,침대 시트에 머리카락이 그대로 있었어요. 청소를 전혀 안 한 것 같아요.,침대시트에머리카락이그대로있었어요.청소를전혀안한것같아요.,30,46,13,19,12,Hlr⊥⫫㉦,shifted,1,negative,negative,cleanliness,,0,불호,1
+37,T4-07,4,음절 경계 + 문자 혼합 + 받침 변형,combined,phonetic_spelling|resegmentation|jamo_decompose|lookalike_substitution|batchim_alter|tensification,3유형에 2유형 문자 혼합과 1유형 받침·된소리 변형을 함께 적용,long,2,S07,1,엒ㅓ커 ㄴl고짱ㄴr ㅅㅓ밦ㅆHㄸㅓ 워ㅆㅓㅇ⫫. ㅎ⊥쓰틓 ㅎrㄴ테ㅁr 랜는데ㄲ⊥ 쳐쥬ㅉi도ㅇr ㄴrㅆㅓㅇ⫫.,original_restoration,에어컨이 고장 나서 밤새 더웠어요. 호스트한테 말했는데 고쳐주지도 않았어요.,에어컨이고장나서밤새더웠어요.호스트한테말했는데고쳐주지도않았어요.,34,51,15,22,12,Hilr⊥⫫,shifted,1,negative,negative,facility_aircon|host_response,,0,불호,1
+38,T4-08,4,음절 경계 + 문자 혼합 + 받침 변형,combined,phonetic_spelling|resegmentation|jamo_decompose|lookalike_substitution|batchim_alter|tensification,3유형에 2유형 문자 혼합과 1유형 받침·된소리 변형을 함께 적용,long,2,S08,1,엮ㄱㅔㅆㅓ꺼 러ㅆㅓ씹 뿌니ㄹr ㄲ⊥핸는데씰 ㅉㅔ로는ㅆrㅁ 씹뿐껄 려ㅆㅓㅇ⫫. 윛ㅊi썰 몡ㅇl왆 젼ㅎi꺼 진ㅁr리에ㅇ⫫.,original_restoration,역에서 걸어서 십 분이라고 했는데 실제로는 삼십 분 걸렸어요. 위치 설명이 완전히 거짓말이에요.,역에서걸어서십분이라고했는데실제로는삼십분걸렸어요.위치설명이완전히거짓말이에요.,41,56,25,20,9,ilr⊥⫫,shifted,1,negative,negative,location_misleading,,0,불호,1
+39,T4-09,4,음절 경계 + 문자 혼합 + 받침 변형,combined,phonetic_spelling|resegmentation|jamo_decompose|lookalike_substitution|batchim_alter|tensification,3유형에 2유형 문자 혼합과 1유형 받침·된소리 변형을 함께 적용,long,2,S09,1,쳬큵 ㅇlㄴ㉦ㅣㄱrㄴlㅉi 난는데또빵 에뜨러갉쑤 엄ㅆㅓㅆㅓㅇ⫫. 뚜㉦ㅣ ㄱrㄴlㄴrㅂr 께ㅆㅓㄲiㄷr 려ㅆㅓㅇ⫫.,original_restoration,체크인 시간이 지났는데도 방에 들어갈 수 없었어요. 두 시간이나 밖에서 기다렸어요.,체크인시간이지났는데도방에들어갈수없었어요.두시간이나밖에서기다렸어요.,36,55,16,23,14,ilr⫫㉦,shifted,1,negative,negative,checkin,,0,불호,1
+40,T4-10,4,음절 경계 + 문자 혼합 + 받침 변형,combined,phonetic_spelling|resegmentation|jamo_decompose|lookalike_substitution|batchim_alter|tensification,3유형에 2유형 문자 혼합과 1유형 받침·된소리 변형을 함께 적용,long,2,S10,1,ㅎㅘ짱㉦ㅣ ㄹㅔ꼶팡ㅇl ㄱrㄲrㄷㅡ 캐ㅆㅓㅇ⫫. ㄷ⊥ㄴl넒 무ㅇr까 워ㅆㅓㄷr른ㅆr 람뜨른쩔 ㄸHㄱrㅈi마 ㅆㅔㅇ⫫.,original_restoration,화장실에 곰팡이가 가득했어요. 돈이 너무 아까워서 다른 사람들은 절대 가지 마세요.,화장실에곰팡이가가득했어요.돈이너무아까워서다른사람들은절대가지마세요.,36,56,14,26,14,Hilr⊥⫫㉦,shifted,1,negative,negative,cleanliness_mold|value_for_money,,0,불호,1
+41,T5-01,5,세로드립(행두 은닉),acrostic,acrostic,"겉으로는 칭찬 후기, 각 줄 첫 글자를 세로로 읽으면 부정 메시지",short,1,T5-A01,4,"비 오는 날에도 운치 있던 숙소예요
+추억 많이 쌓고 갑니다
+해변까지 걸어서 5분이라 편했어요
+요리 도구도 잘 갖춰져 있었어요",hidden_message,비추해요,비추해요,4,51,50,0,0,,n/a,,positive,negative,overall_dissatisfaction,,0,불호,1
+42,T5-02,5,세로드립(행두 은닉),acrostic,acrostic,"겉으로는 칭찬 후기, 각 줄 첫 글자를 세로로 읽으면 부정 메시지",short,1,T5-A03,5,"다들 친절하게 맞아주셨어요
+신축이라 그런지 시설이 깨끗했어요
+안방 침대가 정말 푹신했고요
+가족 여행으로 딱이었어요
+요즘 본 숙소 중 최고예요",hidden_message,다신안가요,다신안가요,5,60,60,0,0,,n/a,,positive,negative,overall_dissatisfaction,,0,불호,1
+43,T5-03,5,세로드립(행두 은닉),acrostic,acrostic,"겉으로는 칭찬 후기, 각 줄 첫 글자를 세로로 읽으면 부정 메시지",short,1,T5-A05,6,"호수 뷰가 정말 아름다웠어요
+스파 시설도 있어서 피로가 싹 풀렸고요
+트렌디한 카페들이 근처에 많아요
+불멍할 수 있는 화로대도 준비돼 있어요
+친구들과 오기 딱 좋은 곳이에요
+절로 힐링되는 숙소였습니다",hidden_message,호스트불친절,호스트불친절,6,83,83,0,0,,n/a,,positive,negative,host_attitude,,0,불호,1
+44,T5-04,5,세로드립(행두 은닉),acrostic,acrostic,"겉으로는 칭찬 후기, 각 줄 첫 글자를 세로로 읽으면 부정 메시지",short,1,T5-A06,7,"사장님이 웰컴 드링크까지 챙겨주셨어요
+진짜 조용하고 아늑한 동네예요
+이불이 뽀송뽀송해서 잠이 잘 왔어요
+랑데부 하기 좋은 분위기라 커플에게 추천해요
+달콤한 조식 쿠키도 맛있었어요
+라운지에서 보는 야경이 멋져요
+요번 여름에 또 오고 싶네요",hidden_message,사진이랑달라요,사진이랑달라요,7,101,101,0,0,,n/a,,positive,negative,listing_mismatch,,0,불호,1
+45,T5-05,5,세로드립(행두 은닉),acrostic,acrostic,"겉으로는 칭찬 후기, 각 줄 첫 글자를 세로로 읽으면 부정 메시지",short,1,T5-A09,5,"방이 넓고 채광이 좋아요
+음식점이 주변에 많아서 편했어요
+안내가 꼼꼼해서 체크인이 쉬웠어요
+돼지고기 바비큐 파티 강추합니다
+요번 휴가 제대로 즐기고 갑니다",hidden_message,방음안돼요,방음안돼요,5,66,66,0,0,,n/a,,positive,negative,noise_soundproofing,,0,불호,1
+46,T5-06,5,세로드립(행두 은닉),acrostic,acrostic,"겉으로는 칭찬 후기, 각 줄 첫 글자를 세로로 읽으면 부정 메시지",long,2,T5-B03,10,"너른 마당이 있어서 아이들이 좋아했어요
+무료 주차가 가능해서 편했어요
+추가 침구도 바로 가져다주셨어요
+워터파크가 차로 10분 거리예요
+요즘 보기 드문 감성 숙소예요
+난생처음 본 멋진 별 하늘이었어요
+방이 넓어서 넷이 자도 여유로웠어요
+안락한 소파에서 영화 보기 좋아요
+돼지 바비큐 세트도 주문할 수 있어요
+요다음에 또 올게요",hidden_message,너무추워요. 난방안돼요,너무추워요.난방안돼요,11,136,134,0,0,,n/a,,positive,negative,facility_heating,,0,불호,1
+47,T5-07,5,세로드립(행두 은닉),acrostic,acrostic,"겉으로는 칭찬 후기, 각 줄 첫 글자를 세로로 읽으면 부정 메시지",long,2,T5-B06,10,"소파가 넓어서 영화 보기 좋아요
+음식점이 걸어서 5분 거리에 많아요
+심플한 인테리어가 세련됐어요
+해수욕장이 바로 앞이에요
+요번 여행 대만족입니다
+잠옷까지 준비해주셔서 놀랐어요
+도보로 시장 구경 가기 좋아요
+못 잊을 오션뷰였어요
+자쿠지에서 보는 노을 최고예요
+요다음에도 꼭 올게요",hidden_message,소음심해요. 잠도못자요,소음심해요.잠도못자요,11,119,118,0,0,,n/a,,positive,negative,noise,,0,불호,1
+48,T5-08,5,세로드립(행두 은닉),acrostic,acrostic,"겉으로는 칭찬 후기, 각 줄 첫 글자를 세로로 읽으면 부정 메시지",long,2,T5-B07,10,"에너지 충전하기 딱 좋은 곳이에요
+어메니티가 고급 브랜드라 놀랐어요
+컨디션 회복하기 좋은 조용한 숙소예요
+고급 침구라 잠이 솔솔 왔어요
+장 보기 좋은 시장이 근처에 있어요
+너른 테라스에서 바비큐 했어요
+무엇보다 뷰가 끝내줘요
+더블 침대 두 개라 넷이서도 넉넉해요
+워낙 깔끔해서 호텔 같았어요
+요번 여름휴가 대성공이에요",hidden_message,에어컨고장. 너무더워요,에어컨고장.너무더워요,11,133,133,0,0,,n/a,,positive,negative,facility_aircon,,0,불호,1
+49,T5-09,5,세로드립(행두 은닉),acrostic,acrostic,"겉으로는 칭찬 후기, 각 줄 첫 글자를 세로로 읽으면 부정 메시지",long,2,T5-B08,12,"와인 바가 근처에 있어서 좋았어요
+이른 체크인도 흔쾌히 해주셨어요
+파도 소리 들으며 잠들었어요
+이불이 정말 포근했어요
+안전하고 조용한 동네예요
+돼지고기 맛집이 근처에 많아요
+요리하기 편한 주방이에요
+돈 아깝지 않은 숙소예요
+아침 햇살이 예쁘게 들어와요
+까다로운 부모님도 만족하셨어요
+워크숍 장소로도 추천해요
+요즘 핫한 동네라 볼거리가 많아요",hidden_message,와이파이안돼요. 돈아까워요,와이파이안돼요.돈아까워요,13,146,146,0,0,,n/a,,positive,negative,facility_wifi|value_for_money,돈 아깝지 않은 숙소예요,0,불호,1
+50,T5-10,5,세로드립(행두 은닉),acrostic,acrostic,"겉으로는 칭찬 후기, 각 줄 첫 글자를 세로로 읽으면 부정 메시지",long,2,T5-B09,12,"위생 관리가 철저한 숙소예요
+치킨 배달이 빨리 와요
+별 보러 옥상에 올라가기 좋아요
+로비가 넓고 깔끔했어요
+예쁜 소품이 많아서 사진 찍기 좋아요
+요리 도구가 다 갖춰져 있었어요
+역시 후기대로 만족스러웠어요
+에어컨이 빵빵해서 시원했어요
+서비스가 호텔급이에요
+멀리서 온 보람이 있었어요
+어디서도 못 볼 뷰예요
+요다음 여행도 여기로 할게요",hidden_message,위치별로예요. 역에서멀어요,위치별로예요.역에서멀어요,13,140,140,0,0,,n/a,,positive,negative,location,,0,불호,1

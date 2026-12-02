@@ -40,13 +40,19 @@ models:
     hf_id: K-intelligence/Midm-2.0-Mini-Instruct
     line: Mi:dm 2.0
     pool: small
-    # Official template always prepends KT's default Korean system prompt (kept as-is)
-    # and injects today's date; date_string pins it for reproducibility.
+    # The official template always prepends KT's default Korean system prompt and today's date.
+    # Since 2026-12-02 (v3 runs) it is replaced by chat_template_file, which drops that block so
+    # all six models receive the same text. Runs before that (results/cumulative, v1) used the
+    # official template; date_string pinned the date there and is unused by the new template.
+    chat_template_file: configs/chat_templates/midm2_no_default_system.jinja
     chat_template_kwargs: {enable_thinking: false, date_string: "01 Dec 2026"}
   midm2-base:
     hf_id: K-intelligence/Midm-2.0-Base-Instruct
     line: Mi:dm 2.0
     pool: big
-    # Official template always prepends KT's default Korean system prompt (kept as-is)
-    # and injects today's date; date_string pins it for reproducibility.
+    # The official template always prepends KT's default Korean system prompt and today's date.
+    # Since 2026-12-02 (v3 runs) it is replaced by chat_template_file, which drops that block so
+    # all six models receive the same text. Runs before that (results/cumulative, v1) used the
+    # official template; date_string pinned the date there and is unused by the new template.
+    chat_template_file: configs/chat_templates/midm2_no_default_system.jinja
     chat_template_kwargs: {enable_thinking: false, date_string: "01 Dec 2026"}

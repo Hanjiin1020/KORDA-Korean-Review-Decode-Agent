@@ -1,0 +1,48 @@
+{
+  "model": "gemma4-12b",
+  "hf_id": "google/gemma-4-12B-it",
+  "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "condition": "C2sg",
+  "parts": [
+    "acro",
+    "guard",
+    "style",
+    "tool"
+  ],
+  "style_note": "\n\nFor \"decoded\": restore the review exactly as the guest meant to write it. Undo only the distortion; keep the guest's own words, word order, sentence endings and level of politeness. Do not summarize, paraphrase or add anything. Write \"decoded\" in Korean only, without a translation, notes or comments in parentheses.",
+  "brief_note": null,
+  "run": 1,
+  "seed": 0,
+  "acro": {
+    "min_lines": 3,
+    "gap": 2
+  },
+  "guard_repetition_penalty": 1.15,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "chat_template_file": null,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 1024,
+    "seed": 0
+  },
+  "engine": {
+    "dtype": "bfloat16",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.85,
+    "enforce_eager": true
+  },
+  "n_items": 12,
+  "data": "data/acro_fp.csv",
+  "fewshot": "knowledge/fewshot_v3.json",
+  "system_raw": false,
+  "vllm": "0.24.0",
+  "git_commit": "a9b4e90",
+  "host": "n105.hpc",
+  "cuda_visible_devices": "1",
+  "time_load_s": 57.4,
+  "time_generate_s": 13.4,
+  "finished_at": "2026-12-02T21:02:37"
+}

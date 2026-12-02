@@ -1,7 +1,8 @@
 """Order study: all 6 orders of M1 (tool), M2 (acrostic), M3 (few-shot) from the 8 subsets.
 python3 scripts/analysis/order_analysis.py results/cumulative C0sg
 """
-import itertools, json, statistics as st, sys
+import itertools, json, os, statistics as st, sys
+SCORES = os.environ.get("SCORES", "scores.jsonl")   # v3: SCORES=scores_v3.jsonl
 B = sys.argv[1]
 M = ["gemma4-e4b", "gemma4-12b", "qwen3-8b", "qwen3-14b", "midm2-mini", "midm2-base"]
 RUNS = [1, 2, 3]
@@ -13,7 +14,7 @@ key = lambda s: "".join(sorted(s))
 cache = {}
 def sc(r, c, m):
     if (r, c, m) not in cache:
-        cache[(r, c, m)] = [json.loads(l) for l in open(f"{B}/run{r}/{c}/{m}/scores.jsonl", encoding="utf-8")]
+        cache[(r, c, m)] = [json.loads(l) for l in open(f"{B}/run{r}/{c}/{m}/{SCORES}", encoding="utf-8")]
     return cache[(r, c, m)]
 def val(sub, r, models=M, typ=None, k="score"):
     return avg([avg([x[k] for x in sc(r, SUB[key(sub)], m) if typ is None or x["type"] == typ]) for m in models])

@@ -4,6 +4,8 @@
   "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
   "condition": "C0",
   "parts": [],
+  "style_note": null,
+  "brief_note": null,
   "run": 1,
   "seed": 0,
   "acro": {
@@ -14,6 +16,7 @@
   "chat_template_kwargs": {
     "enable_thinking": false
   },
+  "chat_template_file": null,
   "decoding": {
     "temperature": 0.0,
     "top_p": 1.0,
@@ -28,11 +31,13 @@
   },
   "n_items": 50,
   "data": "/gpfs/home1/hanjiin28/NLP_CLASS/data/dataset.csv",
+  "fewshot": "/gpfs/home1/hanjiin28/NLP_CLASS/knowledge/fewshot.json",
+  "system_raw": false,
   "vllm": "0.24.0",
-  "git_commit": "e44a54a",
-  "host": "n105.hpc",
-  "cuda_visible_devices": "0",
-  "time_load_s": 30.4,
-  "time_generate_s": 19.8,
-  "finished_at": "2026-12-02T00:32:52"
+  "git_commit": "a9b4e90",
+  "host": "n081.hpc",
+  "cuda_visible_devices": "1",
+  "time_load_s": 46.8,
+  "time_generate_s": 19.3,
+  "finished_at": "2026-12-02T21:23:29"
 }

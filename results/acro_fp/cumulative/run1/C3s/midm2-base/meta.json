@@ -10,6 +10,7 @@
     "tool"
   ],
   "style_note": "\n\nFor \"decoded\": restore the review exactly as the guest meant to write it. Undo only the distortion; keep the guest's own words, word order, sentence endings and level of politeness. Do not summarize, paraphrase or add anything. Write \"decoded\" in Korean only, without a translation, notes or comments in parentheses.",
+  "brief_note": null,
   "run": 1,
   "seed": 0,
   "acro": {
@@ -21,6 +22,7 @@
     "enable_thinking": false,
     "date_string": "01 Dec 2026"
   },
+  "chat_template_file": "configs/chat_templates/midm2_no_default_system.jinja",
   "decoding": {
     "temperature": 0.0,
     "top_p": 1.0,
@@ -34,12 +36,14 @@
     "enforce_eager": true
   },
   "n_items": 12,
-  "data": "logs/acro_fp/acro_fp.csv",
+  "data": "data/acro_fp.csv",
+  "fewshot": "/gpfs/home1/hanjiin28/NLP_CLASS/knowledge/fewshot.json",
+  "system_raw": true,
   "vllm": "0.24.0",
-  "git_commit": "e44a54a",
-  "host": "n103.hpc",
-  "cuda_visible_devices": "0",
-  "time_load_s": 26.6,
-  "time_generate_s": 8.2,
-  "finished_at": "2026-12-02T02:49:35"
+  "git_commit": "a9b4e90",
+  "host": "n081.hpc",
+  "cuda_visible_devices": "1",
+  "time_load_s": 24.0,
+  "time_generate_s": 6.9,
+  "finished_at": "2026-12-02T21:12:46"
 }

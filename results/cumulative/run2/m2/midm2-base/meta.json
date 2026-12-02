@@ -21,6 +21,7 @@
     "enable_thinking": false,
     "date_string": "01 Dec 2026"
   },
+  "chat_template_file": "configs/chat_templates/midm2_no_default_system.jinja",
   "decoding": {
     "temperature": 0.0,
     "top_p": 1.0,
@@ -35,11 +36,13 @@
   },
   "n_items": 50,
   "data": "/gpfs/home1/hanjiin28/NLP_CLASS/data/dataset.csv",
+  "fewshot": "/gpfs/home1/hanjiin28/NLP_CLASS/knowledge/fewshot.json",
+  "system_raw": true,
   "vllm": "0.24.0",
-  "git_commit": "e44a54a",
-  "host": "n103.hpc",
-  "cuda_visible_devices": "0",
-  "time_load_s": 27.6,
-  "time_generate_s": 46.1,
-  "finished_at": "2026-12-02T11:38:31"
+  "git_commit": "a9b4e90",
+  "host": "n081.hpc",
+  "cuda_visible_devices": "1",
+  "time_load_s": 19.0,
+  "time_generate_s": 9.2,
+  "finished_at": "2026-12-02T21:16:49"
 }

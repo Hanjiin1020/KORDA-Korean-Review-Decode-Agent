@@ -37,6 +37,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from agent import ACRO_SYSTEM, GUARD_PENALTY, RATE_SYSTEM, parse_json  # noqa: E402
+import hangul_tools  # noqa: E402
 from hangul_tools import line_initials, normalize  # noqa: E402
 from infer import GOLD_COLS, check_prompt, git_commit, load_items  # noqa: E402
 from parse import normalize_rating, parse_response  # noqa: E402
@@ -92,12 +93,16 @@ def lines_of(text):
 def tool_block(text, parts=("tool",), vlm_text=None):
     out = ["Review:", text]
     if "tool" in parts:
-        norm = normalize(text)
+        guesses = []
+        norm = normalize(text, guesses)
         out += ["", "[Tool output: hangul_normalizer]",
                 "- Look-alike symbols mapped to Korean letters and letters recombined into syllables:",
                 norm,
                 "- The same text with all spaces removed:",
                 "".join(norm.split())]
+        if guesses:   # glyph fallback (hangul_tools "glyph"): shown apart from the rule-based mapping
+            out.append("- Symbols not covered by the tool's rules, guessed from their glyph shape "
+                       "(may be wrong): " + ", ".join(f"{c} -> {j}" for c, j in dict.fromkeys(guesses)))
         if len(lines_of(text)) >= 2:
             out.append("- First character of each line, top to bottom: " + line_initials(norm))
         out.append("(The tool is mechanical and can be wrong. Use it only where it helps.)")
@@ -130,6 +135,20 @@ def build_messages(parts, system, text, fewshot, item_id=None):
     return msgs
 
 
+LABEL_TO_RATING = {1: 5, 0: 1}   # v3 few-shot labels -> the rating the prompt asks for
+
+
+def load_fewshot(path):
+    """Few-shot examples; v3 files carry `label` (1 = like, 0 = dislike) instead of `rating`."""
+    exs = json.load(open(path, encoding="utf-8"))
+    for ex in exs:
+        out = ex["output"]
+        if "rating" not in out and "label" in out:
+            ex["output"] = {"reasoning": out["reasoning"], "decoded": out["decoded"],
+                            "rating": LABEL_TO_RATING[int(out["label"])]}
+    return exs
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
@@ -140,13 +159,23 @@ def main():
     ap.add_argument("--data", default=str(ROOT / "data/dataset.csv"))
     ap.add_argument("--out", default=str(ROOT / "results/cumulative"))
     ap.add_argument("--ids", default=None)
+    ap.add_argument("--tool-variant", default="final", choices=["final", "fallback_only", "v2"],
+                    help="M1 tool variant (src/hangul_tools.py set_variant); v2 = tool before 2026-12-02")
+    ap.add_argument("--system-raw", action="store_true",
+                    help="system prompt file as is, with its trailing newline (the text every model got in\n                         results/cumulative, v1); default strips it")
+    ap.add_argument("--fewshot", default=str(ROOT / "knowledge/fewshot.json"),
+                    help="M3 examples; a binary `label` (v3: 1 = like, 0 = dislike) is shown as rating 5 / 1")
     args = ap.parse_args()
 
+    hangul_tools.set_variant(args.tool_variant)
     cfg = yaml.safe_load(open(args.config, encoding="utf-8"))
     mcfg, dec, eng = cfg["models"][args.model], cfg["decoding"], cfg["engine"]
     seed = args.seed if args.seed is not None else dec["seed"] + args.run - 1
+    # strip(): templates differ in trimming the trailing newline; strip it so every model gets the same text
     system = (ROOT / "configs/prompts/vanilla_system.txt").read_text(encoding="utf-8")
-    fewshot = json.load(open(ROOT / "knowledge/fewshot.json", encoding="utf-8"))
+    if not args.system_raw:
+        system = system.strip()
+    fewshot = load_fewshot(args.fewshot)
     items = load_items(args.data, args.ids.split(",") if args.ids else None)
 
     from transformers import AutoTokenizer
@@ -156,7 +185,9 @@ def main():
 
     path = snapshot_download(mcfg["hf_id"], local_files_only=True)
     tok = AutoTokenizer.from_pretrained(path)
-    ctk = mcfg.get("chat_template_kwargs", {})
+    ctk = dict(mcfg.get("chat_template_kwargs", {}))
+    if mcfg.get("chat_template_file"):   # same text for every model (configs/models.yaml)
+        ctk["chat_template"] = (ROOT / mcfg["chat_template_file"]).read_text(encoding="utf-8")
 
     def render(msgs):
         text = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, **ctk)
@@ -269,8 +300,11 @@ def main():
                 "style_note": STYLE_NOTE if "style" in parts else None,
                 "brief_note": BRIEF_NOTE if "brief" in parts else None, "run": args.run, "seed": seed,
                 "acro": {"min_lines": ACRO_MIN_LINES, "gap": ACRO_GAP},
-                "guard_repetition_penalty": GUARD_PENALTY, "chat_template_kwargs": ctk,
-                "decoding": dec, "engine": eng, "n_items": len(items), "data": args.data,
+                "guard_repetition_penalty": GUARD_PENALTY,
+                "chat_template_kwargs": {k: v for k, v in ctk.items() if k != "chat_template"},
+                "chat_template_file": mcfg.get("chat_template_file"),
+                "decoding": dec, "engine": eng, "n_items": len(items), "data": args.data, "fewshot": args.fewshot, "system_raw": args.system_raw,
+                "tool_variant": args.tool_variant, "tool_table_size": len(hangul_tools.TABLE),
                 "vllm": vllm.__version__, "git_commit": git_commit(), "host": os.uname().nodename,
                 "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
                 "time_load_s": round(t_load, 1), "time_generate_s": round(time.time() - t0, 1),
