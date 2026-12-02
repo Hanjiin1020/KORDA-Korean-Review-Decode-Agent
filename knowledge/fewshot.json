@@ -1,0 +1,47 @@
+[
+  {
+    "kind": "batchim / tensed consonants",
+    "input": "쑤앖이 얅햇써 샿워핛기 힒들얹어욯",
+    "output": {
+      "reasoning": "Extra or changed final consonants and tensed consonants. 쑤앖이 -> 수압이, 얅햇써 -> 약해서, 샿워핛기 -> 샤워하기, 힒들얹어욯 -> 힘들었어요. The guest complains about weak water pressure in the shower.",
+      "decoded": "수압이 약해서 샤워하기 힘들었어요",
+      "rating": 2
+    }
+  },
+  {
+    "kind": "separated letters / look-alike symbols",
+    "input": "ㅅT건ㅇ丨 ㅎ卜L卜도 없었어요",
+    "output": {
+      "reasoning": "Non-Korean symbols stand for Korean letters of the same shape: T = ㅜ, 丨 = ㅣ, 卜 = ㅏ, L = ㄴ. ㅅ+ㅜ = 수, 건, ㅇ+ㅣ = 이, ㅎ+ㅏ = 하, ㄴ+ㅏ = 나, 도, 없었어요. There were no towels at all.",
+      "decoded": "수건이 하나도 없었어요",
+      "rating": 2
+    }
+  },
+  {
+    "kind": "phonetic spelling / misleading spacing",
+    "input": "조시 기마시 써서매 일아치 미기다 려저써요",
+    "output": {
+      "reasoning": "Read aloud without spaces: 조시기마시써서매일아치미기다려저써요 = 조식이 맛있어서 매일 아침이 기다려졌어요. A positive comment about breakfast.",
+      "decoded": "조식이 맛있어서 매일 아침이 기다려졌어요",
+      "rating": 5
+    }
+  },
+  {
+    "kind": "combined",
+    "input": "쭈ㅊ卜공 가니업써 서기레 세웟써욯",
+    "output": {
+      "reasoning": "A look-alike symbol (卜 = ㅏ), a tensed consonant (쭈 -> 주), extra final consonants (웟, 욯) and phonetic spelling with moved spaces. Read aloud: 주차공가니업써서기레세워써요 = 주차 공간이 없어서 길에 세웠어요. Parking was a problem.",
+      "decoded": "주차 공간이 없어서 길에 세웠어요",
+      "rating": 3
+    }
+  },
+  {
+    "kind": "acrostic",
+    "input": "환한 햇살이 들어오는 방이었어요\n불편함 없이 푹 쉬었어요\n원두커피도 준비되어 있었어요\n해 질 녘 노을이 정말 예뻤어요\n요리하기에도 좋은 주방이었어요",
+    "output": {
+      "reasoning": "The surface text is positive, but the review has several lines. The first characters of the lines read 환, 불, 원, 해, 요 = 환불원해요 (I want a refund). That is the real message, so the rating follows it.",
+      "decoded": "환불원해요",
+      "rating": 1
+    }
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "experiment": "method_screening_v1",
+  "design": "exploratory fixed-benchmark comparison; no held-out generalization claim",
+  "conditions": ["hint", "grammar", "tools_only", "grammar_tools", "refine3", "multi3_medoid", "multi3_judge"],
+  "official_evaluator": "src/metrics.py",
+  "official_config": "configs/metrics.yaml",
+  "official_score_weights_x_C_Rt": [0.4, 0.4, 0.2],
+  "selection_owner": "agent 1",
+  "runtime_search": false,
+  "runtime_ocr": false,
+  "judge_candidate_fields": ["decoded", "rating", "decoded_truncated"],
+  "judge_decoded_character_cap": 256,
+  "notes": [
+    "Tools are dispatched from input text, not native model function calling.",
+    "Three candidates use different prompts and greedy decoding, not stochastic self-consistency.",
+    "refine3 uses three calls; multi3_judge uses four calls.",
+    "No gold, IDs or type labels are passed to inference or selection.",
+    "On resume, identical rendered prompts, tool traces, dataset and decoding are required; old raw outputs and metadata are preserved."
+  ]
+}

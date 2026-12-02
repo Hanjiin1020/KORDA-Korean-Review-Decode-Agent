@@ -1,0 +1,207 @@
+{
+  "created_at": "2026-12-01T23:49:17+09:00",
+  "scoring": "src/metrics.py (parse_ok=False makes x, C and Rt zero; remaining missing fields score zero individually)",
+  "weights_x_C_Rt": [
+    0.4,
+    0.4,
+    0.2
+  ],
+  "n_per_condition": 300,
+  "evaluator_sha256": "ef3ca1c6492e3fa56b0261c0ff772ab4a758dcdb7e042e259e9d4f878b7b0443",
+  "metrics_config_sha256": "290fcdd1b9a8d11baad685e5e098c194ee9a14ba233b547c4e99687fc7e2d9fa",
+  "source_scores": [
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/vanilla/gemma4-12b/scores.jsonl",
+      "sha256": "6925f51dabdffd2a15674aeedbb15f7a6dc8fa7a5ea9696770057cdaf2630773"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/vanilla/gemma4-e4b/scores.jsonl",
+      "sha256": "a47058f1544cdc8c256ef3f9ca039be722c4abc8d8675aeb11943a168730464b"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/vanilla/midm2-base/scores.jsonl",
+      "sha256": "766af93295c47caf841891b344f2a9b98dab15832af1f023e1e268cd25546976"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/vanilla/midm2-mini/scores.jsonl",
+      "sha256": "11320b23080354447dc51662bf97f498374457f5d9d2adf8e204f0b63a7dd66d"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/vanilla/qwen3-14b/scores.jsonl",
+      "sha256": "5858e8d8e93ed2e75b9d0bd79a09b10feb138a918f14a8082cb7de2a147e17aa"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/vanilla/qwen3-8b/scores.jsonl",
+      "sha256": "8b6167906d0aefb864383daabc644ff71f68a072ae643b3c542b9da1c62989cd"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/hint/gemma4-12b/scores.jsonl",
+      "sha256": "a8ab1c441484ddecc37392fb15f5658ffdaabf4e709f59d2c153a6654d9de47f"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/hint/gemma4-e4b/scores.jsonl",
+      "sha256": "f2a72c926b9e179048211b83d4c7040b41ed73328dfdbbdb5a8805b03a46c9b3"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/hint/midm2-base/scores.jsonl",
+      "sha256": "8f68eb5e811a975fd60a06df5e52d519183742818e4f5dae267f20eff605e564"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/hint/midm2-mini/scores.jsonl",
+      "sha256": "80547b60d3409565c593399481055e099d1e7963b78de1c934f11271b4974fa1"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/hint/qwen3-14b/scores.jsonl",
+      "sha256": "aefee8556204c57a8820f1b3792f098f7a7b2e374d976e33bfddfab80995ab3c"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/hint/qwen3-8b/scores.jsonl",
+      "sha256": "6604c859e9b215aefd3f4b4ae0b29b1c9a81e0434ef76efe5d613cbe3cf08620"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/grammar/gemma4-12b/scores.jsonl",
+      "sha256": "e64cafcec2cd223e3559008b52db0478c246bf79d733bfebe14787dc8148e965"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/grammar/gemma4-e4b/scores.jsonl",
+      "sha256": "ae8f8d4c1589adae4a73180a20b2861bbbd5cc977c3f149dc1c8756e270201b3"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/grammar/midm2-base/scores.jsonl",
+      "sha256": "a9bd95af20793435978ead7f4e69bdb3466c7bef25d30857ab936a0379f371d1"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/grammar/midm2-mini/scores.jsonl",
+      "sha256": "df1d0c946a9db19f9db324e77f08abfa4991056fa3c2554d877f7eded79dc4b2"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/grammar/qwen3-14b/scores.jsonl",
+      "sha256": "5193e7e017fcdeedbf99c9a1f8eb6bfacfe981b97015b5c0311bcde6c40511a8"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/grammar/qwen3-8b/scores.jsonl",
+      "sha256": "327e957927635cb3d74338465da1327bf6e5c9922deb555ad558134ea7d2c07e"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/tools_only/gemma4-12b/scores.jsonl",
+      "sha256": "68b085e0438b2f0e7645ad2f71c0b81891b113f0e6be34620509d4cc9bdad8f4"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/tools_only/gemma4-e4b/scores.jsonl",
+      "sha256": "2bb46301b86062d154654dca1885428f8352f74d38b28ce2789f267fa68a4212"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/tools_only/midm2-base/scores.jsonl",
+      "sha256": "3914a307f1fae2fe19c2449ad7bf07c7bdcf789b81d9b4fd3cea2b22fb6bd6f8"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/tools_only/midm2-mini/scores.jsonl",
+      "sha256": "3d60f9ed029cb0ccbb1bccb9611ba30f03104a7491d8b1ce00821fec0184b6ca"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/tools_only/qwen3-14b/scores.jsonl",
+      "sha256": "b69414866744f64f0abe3ab01f06176d5e4dd3a5729ce74c99535594ef905b34"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/tools_only/qwen3-8b/scores.jsonl",
+      "sha256": "73e6edd58915229b83c85784358578d502f9b4c98958ff85c22d9057d3519bf2"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/grammar_tools/gemma4-12b/scores.jsonl",
+      "sha256": "94833934c182afac795d943cf57a2c01ca07953d32af7fb6359ef0d2b5c2efef"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/grammar_tools/gemma4-e4b/scores.jsonl",
+      "sha256": "8551296f2f9ab0664230421873d86cc8c29a8b0427cf4c6f7aeaad2cf262ebf0"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/grammar_tools/midm2-base/scores.jsonl",
+      "sha256": "37bae56365116a36bc22f526be20e0c531acf273b1da10ea8e066c6e865352bf"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/grammar_tools/midm2-mini/scores.jsonl",
+      "sha256": "3261f5449eb24c0b96fba5e4bb3f3fc3bdb670f9dd78ed3e12a7e1d48df1263a"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/grammar_tools/qwen3-14b/scores.jsonl",
+      "sha256": "7f368156807f5fee68336335e1b4a311e5eda7145f4a14ab94340ef879328dcb"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/grammar_tools/qwen3-8b/scores.jsonl",
+      "sha256": "15b00024cd23a8511ac9687b71dba93f143e638a0d6856da6faee9caadfb8ac7"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/refine3/gemma4-12b/scores.jsonl",
+      "sha256": "6d767bee19ed85807bce216c984a694bd8501af9f7c330dac52f62a79a6d8a61"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/refine3/gemma4-e4b/scores.jsonl",
+      "sha256": "d7fa2ed609df0c48792aa0318fecd11e271389bc76cedb257feaa12ef6adeb4c"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/refine3/midm2-base/scores.jsonl",
+      "sha256": "edaa02f8296d9cbdbf5cd2d170915590fc62504c307024c053ecf82bf3bbc1b2"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/refine3/midm2-mini/scores.jsonl",
+      "sha256": "a98e39ef5f24fe0833bf42628800cd9a72fcefb02eaf44bab40c418ba89c4479"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/refine3/qwen3-14b/scores.jsonl",
+      "sha256": "2106f4719e319868c2bf4a197d3e0585fbb4118ee33c9b67d5562399efa5e07b"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/refine3/qwen3-8b/scores.jsonl",
+      "sha256": "318d9e48bcfe69aea3df5aae1113e416cb52685f35d8b36297ccd5b0e950e2c2"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/multi3_medoid/gemma4-12b/scores.jsonl",
+      "sha256": "f48ab1092d36405cc356a7b8625e78eeaf02e19ef89ac3e3fbf87e9a6917f427"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/multi3_medoid/gemma4-e4b/scores.jsonl",
+      "sha256": "196fdb08791368aa5d3404b1d3c1ec2c9d9e9e9cc78a4091b7e63cf54ad16f12"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/multi3_medoid/midm2-base/scores.jsonl",
+      "sha256": "576adb4f3226c6406e4e96562f99625e2dac44b306c2b4d355a4ff46262e44b5"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/multi3_medoid/midm2-mini/scores.jsonl",
+      "sha256": "6426b1b6b7e6761b638fcc56357ec2f726c4d8ecf5c1d717a8549e3d3b14ff29"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/multi3_medoid/qwen3-14b/scores.jsonl",
+      "sha256": "5ebd97518bf37a52c1c8e4ae713a41fdfae5fe55fca4a6aea03d8c1af4e13929"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/multi3_medoid/qwen3-8b/scores.jsonl",
+      "sha256": "10603f46095edd35084f7d2954de57680c1f4847e40383b075542aa3e4eda4db"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/multi3_judge/gemma4-12b/scores.jsonl",
+      "sha256": "14520b71b9f791209b5dbfecfd5ab48045d402418ab90304b6df4dfad28b13a7"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/multi3_judge/gemma4-e4b/scores.jsonl",
+      "sha256": "9b79cc6d827453ccfb06df0bb3accee3b9ebc00bff337489d0b4a105ce7c0ee1"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/multi3_judge/midm2-base/scores.jsonl",
+      "sha256": "15414cf7451fe669b22bc8cf6501aa8af8068e7f85c4c1e33c7761360e92c303"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/multi3_judge/midm2-mini/scores.jsonl",
+      "sha256": "e3af0bfd45681a4715a6b524bb211bb2f2e0c5b835fbcb302a0ee0fcae94163d"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/multi3_judge/qwen3-14b/scores.jsonl",
+      "sha256": "dda57ce1f3340efafbd1b6fb543534dc3fb98d8228fc08aa620f8a5dfa53aa5f"
+    },
+    {
+      "path": "/gpfs/home1/hanjiin28/NLP_CLASS/results/method_screening_v1/multi3_judge/qwen3-8b/scores.jsonl",
+      "sha256": "5513fe42c314d589b9367fa8bd6f798a2ecbc7a3334e762ffb63c0c73c169b16"
+    }
+  ],
+  "warning": "Exploratory fixed-benchmark comparison. No final method selection by agent 2. Cost includes all standalone calls; shared calls reused operationally."
+}

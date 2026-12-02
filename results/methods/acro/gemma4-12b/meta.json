@@ -1,0 +1,29 @@
+{
+  "model": "gemma4-12b",
+  "hf_id": "google/gemma-4-12B-it",
+  "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "condition": "acro",
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 1024,
+    "seed": 0
+  },
+  "sc3_sampling": null,
+  "engine": {
+    "dtype": "bfloat16",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.85,
+    "enforce_eager": true
+  },
+  "n_items": 50,
+  "vllm": "0.24.0",
+  "git_commit": "e44a54a",
+  "host": "n103.hpc",
+  "time_load_s": 58.8,
+  "time_generate_s": 33.2,
+  "finished_at": "2026-12-01T23:42:33"
+}

@@ -1,0 +1,40 @@
+{
+  "model": "gemma4-12b",
+  "hf_id": "google/gemma-4-12B-it",
+  "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "condition": "C1",
+  "parts": [
+    "tool"
+  ],
+  "run": 1,
+  "seed": 0,
+  "acro": {
+    "min_lines": 3,
+    "gap": 2
+  },
+  "guard_repetition_penalty": 1.15,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 1024,
+    "seed": 0
+  },
+  "engine": {
+    "dtype": "bfloat16",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.85,
+    "enforce_eager": true
+  },
+  "n_items": 50,
+  "data": "/gpfs/home1/hanjiin28/NLP_CLASS/data/dataset.csv",
+  "vllm": "0.24.0",
+  "git_commit": "e44a54a",
+  "host": "n105.hpc",
+  "cuda_visible_devices": "1",
+  "time_load_s": 56.9,
+  "time_generate_s": 73.2,
+  "finished_at": "2026-12-02T00:35:32"
+}

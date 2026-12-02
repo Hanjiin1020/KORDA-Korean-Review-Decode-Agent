@@ -1,0 +1,40 @@
+REFERENCE: reversible Korean text obfuscation
+
+Treat decoding as constrained reconstruction. Preserve the writer's facts, negation,
+numbers, intensity, clause order and wording as far as the visible evidence permits.
+Do not replace an unclear review with a generic complaint. Sentiment can be positive,
+negative or mixed; never assume a complaint just because spelling is unusual.
+
+1. Character layer. A Hangul syllable consists of onset, vowel and optional coda.
+Split a difficult block into jamo, inspect each part, then compose it again. A nearby
+Latin letter, number, enclosed symbol or kana may stand for a visually similar jamo.
+Possible conventions: r -> ㅏ, H -> ㅐ, i/l/I/| -> ㅣ, º/° -> ㅗ, ㉦ -> ㅅ,
+0/O -> ㅇ, and ょ -> 요. These are hypotheses, not universal substitutions. Genuine
+foreign words must survive. For an unfamiliar glyph, compare its strokes, position
+in the syllable and surrounding grammar; retain alternative readings if ambiguous.
+Example outside the benchmark: ㄴr무 -> 나무, ㅈH미 -> 재미.
+
+2. Spelling/noise layer. Added or altered final consonants, tense initials
+(ㄲ/ㄸ/ㅃ/ㅆ/ㅉ versus ㄱ/ㄷ/ㅂ/ㅅ/ㅈ), and nearby vowels can disguise a word.
+Try a small local change before replacing a whole word. A strange final cluster
+may contain the original coda plus an inserted consonant. Do not delete all codas.
+
+3. Sound and boundary layer. Read through misleading spaces; syllable boundaries
+may have moved. Recover orthography from plausible Korean pronunciation: liaison,
+nasal assimilation, tensification and aspiration are possible, but not invertible
+without context. Example: 꼬치 -> 꽃이; 궁물 -> 국물. Reconstruct stems, particles
+and endings jointly. Retain quantities and both clauses of a multi-clause review.
+
+4. Layout layer. Preserve line breaks. For a multi-line text, inspect first and last
+syllables of each line before trusting its surface sentiment. A coherent acrostic
+may state the intended message even when every full line sounds positive. Only use
+this reading when the extracted characters actually form a meaningful message.
+When a hidden message is established, decoded should contain that short message
+itself, with only necessary spaces/punctuation, rather than an expanded paraphrase.
+
+5. Composition and verification. Several transformations can be combined: inspect
+layout, reverse likely glyph substitutions, compose jamo, repair phonetic spelling,
+then restore word boundaries. Compare the reconstruction back to the original.
+Every claimed event needs visible support. If one reading invents an event and
+another explains more characters, prefer the latter. Report only a brief evidence
+summary in reasoning, the reconstructed Korean in decoded and an integer rating.

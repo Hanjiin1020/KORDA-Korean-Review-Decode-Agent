@@ -1,0 +1,30 @@
+{
+  "model": "midm2-base",
+  "hf_id": "K-intelligence/Midm-2.0-Base-Instruct",
+  "revision": "35479c5fc9a18a5db7cc6dbadcf1db68db7beab0",
+  "condition": "rate2",
+  "chat_template_kwargs": {
+    "enable_thinking": false,
+    "date_string": "01 Dec 2026"
+  },
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 1024,
+    "seed": 0
+  },
+  "sc3_sampling": null,
+  "engine": {
+    "dtype": "bfloat16",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.85,
+    "enforce_eager": true
+  },
+  "n_items": 50,
+  "vllm": "0.24.0",
+  "git_commit": "e44a54a",
+  "host": "n103.hpc",
+  "time_load_s": 30.8,
+  "time_generate_s": 10.7,
+  "finished_at": "2026-12-01T23:41:03"
+}

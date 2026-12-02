@@ -1,0 +1,16 @@
+{
+  "vlm": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt_version": "v2",
+  "prompt": "This image shows a guest review of an accommodation, written in deliberately distorted Korean. Every character that is not Korean (Latin or Greek letters, digits, kana, CJK characters, circled or other symbols) stands for a Korean letter drawn with similar strokes. Some syllables are written as separate Korean letters.\nTranscribe the text the way a Korean reader would read it:\n1. Replace every non-Korean character by the Korean letter with the same strokes (for example, a vertical line is ㅣ, a vertical line with a short stroke to the right is ㅏ, a round shape is ㅇ). This replacement is required; it is not a spelling correction.\n2. Join separated letters into syllables (consonant + vowel + optional final consonant).\n3. Keep everything else as written: do not correct the spelling of Korean syllables, do not paraphrase, do not translate. Keep the line breaks.\nYour output must contain only Korean, spaces, line breaks and punctuation (. , ! ?). Output only the transcription.",
+  "repetition_penalty": 1.05,
+  "images": "results/vlm_tool/qwen3vl-8b/images",
+  "font": "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc",
+  "font_size": 40,
+  "missing_glyphs": {},
+  "data": "/gpfs/home1/hanjiin28/NLP_CLASS/data/dataset.csv",
+  "vllm": "0.24.0",
+  "time_s": 61.4,
+  "host": "n105.hpc",
+  "finished_at": "2026-12-02T02:38:54"
+}

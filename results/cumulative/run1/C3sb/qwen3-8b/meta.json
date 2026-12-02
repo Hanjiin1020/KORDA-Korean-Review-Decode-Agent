@@ -1,0 +1,46 @@
+{
+  "model": "qwen3-8b",
+  "hf_id": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "condition": "C3sb",
+  "parts": [
+    "acro",
+    "brief",
+    "fewshot",
+    "style",
+    "tool"
+  ],
+  "style_note": "\n\nFor \"decoded\": restore the review exactly as the guest meant to write it. Undo only the distortion; keep the guest's own words, word order, sentence endings and level of politeness. Do not summarize, paraphrase or add anything. Write \"decoded\" in Korean only, without a translation, notes or comments in parentheses.",
+  "brief_note": "\nKeep \"reasoning\" short (at most three sentences). Do not list or repeat alternative readings; choose the most plausible one and move on.",
+  "run": 1,
+  "seed": 0,
+  "acro": {
+    "min_lines": 3,
+    "gap": 2
+  },
+  "guard_repetition_penalty": 1.15,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 1024,
+    "seed": 0
+  },
+  "engine": {
+    "dtype": "bfloat16",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.85,
+    "enforce_eager": true
+  },
+  "n_items": 50,
+  "data": "/gpfs/home1/hanjiin28/NLP_CLASS/data/dataset.csv",
+  "vllm": "0.24.0",
+  "git_commit": "e44a54a",
+  "host": "n103.hpc",
+  "cuda_visible_devices": "2",
+  "time_load_s": 23.7,
+  "time_generate_s": 17.1,
+  "finished_at": "2026-12-02T09:54:06"
+}

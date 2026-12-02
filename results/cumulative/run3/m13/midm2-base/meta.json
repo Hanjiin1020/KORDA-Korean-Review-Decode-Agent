@@ -1,0 +1,45 @@
+{
+  "model": "midm2-base",
+  "hf_id": "K-intelligence/Midm-2.0-Base-Instruct",
+  "revision": "35479c5fc9a18a5db7cc6dbadcf1db68db7beab0",
+  "condition": "m13",
+  "parts": [
+    "fewshot",
+    "style",
+    "tool"
+  ],
+  "style_note": "\n\nFor \"decoded\": restore the review exactly as the guest meant to write it. Undo only the distortion; keep the guest's own words, word order, sentence endings and level of politeness. Do not summarize, paraphrase or add anything. Write \"decoded\" in Korean only, without a translation, notes or comments in parentheses.",
+  "brief_note": null,
+  "run": 3,
+  "seed": 2,
+  "acro": {
+    "min_lines": 3,
+    "gap": 2
+  },
+  "guard_repetition_penalty": 1.15,
+  "chat_template_kwargs": {
+    "enable_thinking": false,
+    "date_string": "01 Dec 2026"
+  },
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 1024,
+    "seed": 0
+  },
+  "engine": {
+    "dtype": "bfloat16",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.85,
+    "enforce_eager": true
+  },
+  "n_items": 50,
+  "data": "/gpfs/home1/hanjiin28/NLP_CLASS/data/dataset.csv",
+  "vllm": "0.24.0",
+  "git_commit": "e44a54a",
+  "host": "n103.hpc",
+  "cuda_visible_devices": "0",
+  "time_load_s": 28.3,
+  "time_generate_s": 46.9,
+  "finished_at": "2026-12-02T11:44:04"
+}

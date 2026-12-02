@@ -1,0 +1,11 @@
+# Score = alpha * x + beta * C + gamma * Rt   (README section 6)
+weights:
+  alpha: 0.4   # x  : bidirectional NLI entailment (meaning)
+  beta: 0.4    # C  : 1 - min(1, CER), spaces removed (characters)
+  gamma: 0.2   # Rt : 1 - |rating diff| / 4 (sentiment)
+
+nli:
+  hf_id: Huffon/klue-roberta-base-nli   # klue/roberta-base fine-tuned on KLUE-NLI
+  entail_label: ENTAILMENT
+  max_length: 510        # RoBERTa positions start at 2 (max_position_embeddings 512)
+  batch_size: 64

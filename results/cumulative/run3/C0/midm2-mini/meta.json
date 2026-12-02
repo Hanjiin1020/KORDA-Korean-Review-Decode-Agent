@@ -1,0 +1,41 @@
+{
+  "model": "midm2-mini",
+  "hf_id": "K-intelligence/Midm-2.0-Mini-Instruct",
+  "revision": "383eb221c52a32278f1985257b264ade8d982e60",
+  "condition": "C0",
+  "parts": [],
+  "style_note": null,
+  "brief_note": null,
+  "run": 3,
+  "seed": 2,
+  "acro": {
+    "min_lines": 3,
+    "gap": 2
+  },
+  "guard_repetition_penalty": 1.15,
+  "chat_template_kwargs": {
+    "enable_thinking": false,
+    "date_string": "01 Dec 2026"
+  },
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 1024,
+    "seed": 0
+  },
+  "engine": {
+    "dtype": "bfloat16",
+    "max_model_len": 4096,
+    "gpu_memory_utilization": 0.85,
+    "enforce_eager": true
+  },
+  "n_items": 50,
+  "data": "/gpfs/home1/hanjiin28/NLP_CLASS/data/dataset.csv",
+  "vllm": "0.24.0",
+  "git_commit": "e44a54a",
+  "host": "n103.hpc",
+  "cuda_visible_devices": "3",
+  "time_load_s": 15.4,
+  "time_generate_s": 40.2,
+  "finished_at": "2026-12-02T10:18:47"
+}

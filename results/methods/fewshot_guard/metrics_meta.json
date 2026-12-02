@@ -1,0 +1,14 @@
+{
+  "weights": {
+    "alpha": 0.4,
+    "beta": 0.4,
+    "gamma": 0.2
+  },
+  "nli": {
+    "hf_id": "Huffon/klue-roberta-base-nli",
+    "entail_label": "ENTAILMENT",
+    "max_length": 510,
+    "batch_size": 64
+  },
+  "nli_revision": "3778d23ecb30a63babb17f5efb37b1493b08d975"
+}
