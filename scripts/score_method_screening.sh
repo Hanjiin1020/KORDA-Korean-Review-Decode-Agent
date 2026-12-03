@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Agent 2: use the shared official evaluator, after all 6 x 50 outputs exist.
+# Method screening (development stage): score all outputs with src/metrics.py once all 6 x 50 exist.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT=${1:-results/method_screening_v1}
-PY=${PYTHON:-/home1/hanjiin28/miniconda3/envs/vllm_env/bin/python}
+PY=${PYTHON:-python}
 export CUDA_DEVICE_ORDER=PCI_BUS_ID
 export HF_HUB_OFFLINE=1
 export OMP_NUM_THREADS=1

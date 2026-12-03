@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Agent 2: explicitly set an assigned GPU, then pass the model queue.
+# Method screening (development stage): run the conditions of configs/method_screening.json
+# for a queue of models on one GPU (CUDA_VISIBLE_DEVICES).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT=${1:-results/method_screening_v1}
@@ -8,7 +9,7 @@ MODELS=("$@")
 if [[ ${#MODELS[@]} -eq 0 ]]; then
   MODELS=(gemma4-12b qwen3-14b midm2-base gemma4-e4b qwen3-8b midm2-mini)
 fi
-PY=${PYTHON:-/home1/hanjiin28/miniconda3/envs/vllm_env/bin/python}
+PY=${PYTHON:-python}
 export VLLM_USE_FLASHINFER_SAMPLER=0
 export TOKENIZERS_PARALLELISM=false
 export CUDA_DEVICE_ORDER=PCI_BUS_ID

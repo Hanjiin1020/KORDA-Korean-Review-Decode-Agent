@@ -3,7 +3,6 @@
 실행:  python analysis/dataset_audit.py            # 점검 + 지표 기준선
        python analysis/dataset_audit.py --kappa    # rating_review_sheet.csv 를 채운 뒤 일치도 계산
 
-결과 해석은 analysis/dataset_audit.md 참고.
 """
 import csv
 import sys

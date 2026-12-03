@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Cumulative evaluation (src/pipeline.py): one model per GPU, all conditions per model load,
 # then the acrostic false-positive check set (C2, C3) for the same model.
-# Run inside an allocation, e.g.
-#   GPUS="0 1" MODELS="qwen3-14b gemma4-12b" RUN=1 srun --overlap --jobid <JOBID> bash scripts/run_cumulative.sh
+# Run on a machine with GPUs, e.g.
+#   GPUS="0 1" MODELS="qwen3-14b gemma4-12b" RUN=1 bash scripts/run_cumulative.sh
 # Env: GPUS, MODELS (paired in order), RUN (default 1), CONDITIONS (default C0,C1,C2,C3),
 #      OUT (default results/cumulative), IDS, PYTHON, SKIP_FP=1 (skip the false-positive set),
 #      FP_CONDITIONS (default C2,C3), DATA (default data/dataset.csv), FEWSHOT (default

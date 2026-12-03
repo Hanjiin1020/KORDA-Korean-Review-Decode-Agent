@@ -1,4 +1,4 @@
-"""Agent 2's frozen method screen. All item-specific prompts use only input text."""
+"""Method screening (development stage, results/method_screening_v1). All item-specific prompts use only input text."""
 import argparse
 import hashlib
 import json

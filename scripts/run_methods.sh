@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Run src/agent.py (method conditions) for all 6 models, one queue per GPU.
-# Run this on a GPU node, e.g. inside an allocation:
-#   srun --overlap --jobid <JOBID> bash scripts/run_methods.sh results/methods
-#   GPUS=0 srun --overlap --jobid <JOBID> bash scripts/run_methods.sh logs/smoke_methods T1-06,T2-03,T5-01
+# Development stage (method screening, results/methods). Run on a machine with GPUs:
+#   bash scripts/run_methods.sh results/methods
+#   GPUS=0 bash scripts/run_methods.sh logs/smoke_methods T1-06,T2-03,T5-01
 # Args: OUT_DIR [IDS]   (IDS = comma-separated item ids; empty = all 50)
 # Env:  CONDITIONS (default rulebook,tool,fewshot,verify,sc3)
 #       GPUS (default "0 1"; use "0" when another job uses GPU 1)
 #       MODELS (default: all 6, biggest first)
 #       DATA (default data/dataset.csv)
 #       PYTHON (default: python on PATH)
-# Tested with conda env vllm_env (vLLM 0.24.0); vllm_study fails on glibc 2.28 nodes (llguidance).
+# Tested with vLLM 0.24.0 (requirements.txt).
 set -uo pipefail
 cd "$(dirname "$0")/.."
 

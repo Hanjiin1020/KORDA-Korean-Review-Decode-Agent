@@ -1,4 +1,4 @@
-# Evaluation models (README section 4) and shared decoding settings.
+# Evaluation models (README section 3) and shared decoding settings.
 # Thinking is off for every model: enable_thinking=False is passed to the chat template.
 
 decoding:

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Download the 6 evaluation models (README section 4) into the Hugging Face cache.
+# Download the 6 evaluation models (README section 3) into the Hugging Face cache.
 # Already-downloaded files are skipped, so it is safe to re-run.
 # Usage: bash scripts/download_models.sh
 set -euo pipefail

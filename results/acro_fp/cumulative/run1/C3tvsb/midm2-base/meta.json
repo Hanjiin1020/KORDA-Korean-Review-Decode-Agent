@@ -39,7 +39,7 @@
   },
   "n_items": 12,
   "data": "data/acro_fp.csv",
-  "fewshot": "/gpfs/home1/hanjiin28/NLP_CLASS/knowledge/fewshot.json",
+  "fewshot": "knowledge/fewshot.json",
   "system_raw": true,
   "vllm": "0.24.0",
   "git_commit": "a9b4e90",

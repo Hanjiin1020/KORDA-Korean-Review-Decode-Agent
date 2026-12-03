@@ -5,7 +5,6 @@
   "official_evaluator": "src/metrics.py",
   "official_config": "configs/metrics.yaml",
   "official_score_weights_x_C_Rt": [0.4, 0.4, 0.2],
-  "selection_owner": "agent 1",
   "runtime_search": false,
   "runtime_ocr": false,
   "judge_candidate_fields": ["decoded", "rating", "decoded_truncated"],

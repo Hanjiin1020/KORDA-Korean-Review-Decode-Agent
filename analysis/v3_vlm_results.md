@@ -1,6 +1,6 @@
-# v3 + VLM(M4) 결과 (2026-12-03, 6개 모델 × 3회 반복)
+# v3 + VLM 판독(M4) 결과 (6개 모델 × 3회 반복)
 
-본 결과([v3_results.md](v3_results.md))의 세 방법 M1 도구, M2 세로드립 판정, M3 예시에 **M4 VLM 판독**을 더한 실험이다.
+[v3_results.md](v3_results.md)의 세 방법 M1 도구, M2 세로드립 판정, M3 예시에 **M4 VLM 판독**을 더한 실험이다.
 M4는 Qwen3-VL-8B가 후기를 그린 이미지를 보고 "한국 사람이 읽듯이" 받아 적은 판독을 사용자 메시지에 붙인다.
 판독은 문항마다 한 번만 만들어 6개 모델이 같이 쓴다. 6개 모델이 받는 글자는 VLM 조건에서도 584/584 동일하다.
 네 방법의 모든 조합 16개를 3회씩 돌렸다. 기준선은 C0sg(출력 형식 메모 + 루프 방지, 방법 없음)이다.
@@ -151,7 +151,7 @@ VLM은 글자를 읽는 게 아니라 그럴듯한 후기를 새로 쓴다. T2�
 
 VLM을 더해도 오탐은 늘지 않는다. M2는 VLM 판독을 쓰지 않으므로 줄 첫 글자는 같고, 별점 차이만 달라진다.
 
-## 7. 결론 (발표용)
+## 7. 결론
 
 - **최종 구성은 그대로 C3s(M1+M2+M3)로 둔다.** Score가 가장 높고(0.648), 6개 모델이 단계마다 모두 오른다.
 - **VLM은 "판독기"로는 약하다.** 받침 변형만 도구보다 잘 읽고, 나머지 유형에서는 문장을 지어내 복원을 해친다.
@@ -163,8 +163,8 @@ VLM을 더해도 오탐은 늘지 않는다. M2는 VLM 판독을 쓰지 않으�
 ## 재현
 
 ```bash
-RENDER=1 bash scripts/v3/run_vlm_v3.sh                                  # 로그인 노드: 이미지 렌더링
-GPU=0 srun --overlap --jobid <JOB> bash scripts/v3/run_vlm_v3.sh       # GPU: Qwen3-VL 판독
+RENDER=1 bash scripts/v3/run_vlm_v3.sh     # 이미지 렌더링 (Noto Sans CJK·STIX 글꼴이 있는 곳에서)
+GPU=0 bash scripts/v3/run_vlm_v3.sh        # GPU: Qwen3-VL 판독
 O=results/v3/vlm_tool/qwen3vl-8b
 DATA=data/v3/dataset_v3.csv FEWSHOT=knowledge/fewshot_v3.json OUT=results/v3/cumulative \
   FP_OUT=results/v3/acro_fp/cumulative CONDITIONS=m4,m14,m24,m34,m124,m134,m234,m1234 \

@@ -27,7 +27,7 @@
     "enforce_eager": true
   },
   "n_items": 50,
-  "data": "/gpfs/home1/hanjiin28/NLP_CLASS/data/dataset.csv",
+  "data": "data/dataset.csv",
   "vllm": "0.24.0",
   "git_commit": "e44a54a",
   "host": "n103.hpc",

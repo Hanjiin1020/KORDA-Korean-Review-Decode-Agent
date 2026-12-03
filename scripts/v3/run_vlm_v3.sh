@@ -2,8 +2,8 @@
 # Vision tool (M4, src/vlm_reader.py) for v3: Qwen3-VL-8B transcribes rendered images of the v3 items,
 # the v3 few-shot inputs (FS-k) and the acrostic false-positive set (FP-k). One transcription per
 # text, greedy, shared by all six models (identical input). Same reader prompt as v1 (v1 prompt).
-#   1) login node (fonts):  RENDER=1 bash scripts/v3/run_vlm_v3.sh
-#   2) GPU:  GPU=0 srun --overlap --jobid <JOBID> bash scripts/v3/run_vlm_v3.sh
+#   1) render (needs Noto Sans CJK and STIX fonts):  RENDER=1 bash scripts/v3/run_vlm_v3.sh
+#   2) transcribe on a GPU:                          GPU=0 bash scripts/v3/run_vlm_v3.sh
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 O=results/v3/vlm_tool/qwen3vl-8b

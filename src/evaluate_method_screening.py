@@ -1,7 +1,6 @@
 """Aggregate ONLY scores produced by shared src/metrics.py; no separate scoring.
 
-Run scripts/score_method_screening.sh first, then this script on the login node.
-Does not modify the shared board: agent 2 pastes reviewed results into its section.
+Run scripts/score_method_screening.sh first, then this script (CPU only).
 """
 import argparse
 import csv
@@ -97,7 +96,7 @@ def main():
             "evaluator_sha256": hashlib.sha256((ROOT / "src/metrics.py").read_bytes()).hexdigest(),
             "metrics_config_sha256": hashlib.sha256((ROOT / "configs/metrics.yaml").read_bytes()).hexdigest(),
             "source_scores": inputs,
-            "warning": "Exploratory fixed-benchmark comparison. No final method selection by agent 2. Cost includes all standalone calls; shared calls reused operationally."}
+            "warning": "Exploratory fixed-benchmark comparison. Cost includes all standalone calls; shared calls reused operationally."}
     (out / "comparison_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     print("| 조건 | x | C | Rt | Score | Δ vanilla |")
     print("|---|---:|---:|---:|---:|---:|")

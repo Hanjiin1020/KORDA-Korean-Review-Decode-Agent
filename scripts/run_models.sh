@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Run src/infer.py for several models, one queue per GPU (2 GPUs).
-# Run this on a GPU node, e.g. inside an allocation:
-#   srun --overlap --jobid <JOBID> bash scripts/run_models.sh results/vanilla
-#   srun --overlap --jobid <JOBID> bash scripts/run_models.sh logs/smoke T1-06,T2-03,T5-01
+# Run on a machine with GPUs:
+#   bash scripts/run_models.sh results/vanilla
+#   bash scripts/run_models.sh logs/smoke T1-06,T2-03,T5-01
 # Args: OUT_DIR [IDS]   (IDS = comma-separated item ids; empty = all 50)
 # Env:  PROMPT (default vanilla_system), PYTHON (default: python on PATH)
-# Tested with conda env vllm_env (vLLM 0.24.0); vllm_study fails on glibc 2.28 nodes (llguidance).
+# Tested with vLLM 0.24.0 (requirements.txt).
 set -uo pipefail
 cd "$(dirname "$0")/.."
 

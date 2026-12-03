@@ -5,7 +5,7 @@
   "font": "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc",
   "font_size": 40,
   "missing_glyphs": {},
-  "data": "/gpfs/home1/hanjiin28/NLP_CLASS/data/dataset.csv",
+  "data": "data/dataset.csv",
   "vllm": "0.24.0",
   "time_s": 100.3,
   "host": "n105.hpc",

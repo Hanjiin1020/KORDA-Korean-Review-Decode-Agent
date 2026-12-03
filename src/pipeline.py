@@ -1,14 +1,15 @@
-"""Cumulative evaluation C0 -> C3 (README stage 6) with the selected methods, leakage-controlled.
+"""Cumulative evaluation C0 -> C3 with the selected methods (README section 4), leakage-controlled.
 
   C0  vanilla
-  C1  + M1 tool        hangul_tools v2 (rule-generated look-alike table + IME recombination);
+  C1  + M1 tool        hangul_tools (rule-generated look-alike table + glyph-shape fallback +
+                       IME recombination; --tool-variant);
                        the tool output (normalized text, same text without spaces, line initials
                        for multi-line input) is attached to the user message
   C2  + M2 acrostic    for input with >= 3 non-empty lines: tool extracts line initials, the model
                        judges whether they form a phrase and rates the phrase on its own; the phrase
                        replaces the answer only if it is meaningful AND its rating differs from the
                        whole-text rating by >= 2 stars (ACRO_GAP)
-  C3  + M3 few-shot    5 worked examples (knowledge/fewshot.json v2, no benchmark sentences or
+  C3  + M3 few-shot    5 worked examples (--fewshot; v3: knowledge/fewshot_v3.json; no benchmark sentences or
                        benchmark look-alike characters), shown in the same tool format, plus a guard:
                        outputs that hit max_tokens or do not parse are retried once with
                        repetition_penalty 1.15
@@ -18,7 +19,8 @@
 
   Suffixes (see CONDITIONS): s = output-format note (STYLE_NOTE), g = loop guard without few-shot,
   b = short-reasoning note (BRIEF_NOTE), tv = table tool + vision tool.
-  Final chain (repeated runs 1-3): C0 -> C1sg -> C2sg -> C3s, and C3tvs (+ vision tool).
+  Final chain (repeated runs 1-3): C0 -> C1sg -> C2sg -> C3s.
+  Order study: C0sg (no method) and the subsets m2, m3, m13, m23; with the vision tool (M4) m4 ... m1234.
 
 One model load runs all requested conditions. Output:
   <out>/run<k>/<condition>/<model>/outputs.jsonl, meta.json
@@ -48,7 +50,7 @@ CONDITIONS = {"C0": set(), "C1": {"tool"}, "C2": {"tool", "acro"},
               # vision tool variants (src/vlm_reader.py transcriptions): replace / add to M1
               "C1v": {"vlm"}, "C1tv": {"tool", "vlm"}}
 # Output-format fix (prompt check 2026-12-02): same conditions + STYLE_NOTE appended to the system
-# prompt. The vanilla prompt (README section 5) is unchanged, so C0 has no "s" variant.
+# prompt. The vanilla prompt (README section 1) is unchanged, so C0 has no "s" variant.
 CONDITIONS.update({c + "s": CONDITIONS[c] | {"style"} for c in ("C1", "C2", "C3", "C1v", "C1tv")})
 STYLE_NOTE = (
     "\n\nFor \"decoded\": restore the review exactly as the guest meant to write it. Undo only the "

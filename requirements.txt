@@ -1,4 +1,4 @@
-# KORDA - Python dependencies for inference (src/infer.py)
+# KORDA - Python dependencies (inference with vLLM, scoring with transformers)
 #
 # Tested environment (2026-12-01):
 #   Python 3.10.20, Linux (Rocky 8, glibc 2.28), NVIDIA RTX A6000 x2
@@ -10,8 +10,8 @@
 #
 # Notes:
 #   - vllm pins its own torch/flashinfer/xgrammar versions; install it first if pip resolves slowly.
-#   - scripts/run_models.sh sets VLLM_USE_FLASHINFER_SAMPLER=0 (the FlashInfer sampler JIT-compiles
-#     with nvcc, which our GPU nodes do not have; greedy decoding does not need it).
+#   - The run scripts set VLLM_USE_FLASHINFER_SAMPLER=0 (the FlashInfer sampler JIT-compiles with
+#     nvcc; greedy decoding does not need it).
 #   - vllm 0.27.x pulls an llguidance build that needs glibc >= 2.30 and fails on glibc 2.28 nodes.
 #   - Models are public on Hugging Face (no token needed): bash scripts/download_models.sh
 
@@ -20,3 +20,9 @@ torch==2.11.0
 transformers==5.13.0
 huggingface_hub==1.22.0
 pyyaml==6.0.3
+
+# Rendering the review images for the vision tool (src/vlm_reader.py) and building the glyph-shape
+# table (scripts/build_glyph_table.py); also needs the Noto Sans CJK, STIX and DejaVu fonts.
+pillow>=11
+numpy>=2
+fonttools>=4.58

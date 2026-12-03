@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # v3 전체 실행, GPU 1장에서 순서대로 (GPU 여러 장이면 scripts/run_cumulative.sh에 DATA·FEWSHOT·OUT·FP_OUT을 준다).
-# 이미 GPU를 잡은 셸(srun/salloc 안, 또는 GPU 서버)에서:  bash scripts/v3/run_v3.sh
+# GPU가 있는 셸에서:  bash scripts/v3/run_v3.sh
 #   1) 모델별로 run 1~3, 조건 CONDS → results/v3/cumulative/run<k>/<조건>/<모델>/
 #      + 세로드립 오탐 세트(data/acro_fp.csv)   → results/v3/acro_fp/cumulative/
 #   2) 채점 → <조건 폴더>/summary_v3.csv, summary_v3_by_type.csv

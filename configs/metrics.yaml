@@ -1,4 +1,4 @@
-# Score = alpha * x + beta * C + gamma * Rt   (README section 6)
+# Score = alpha * x + beta * C + gamma * Rt   (README section 5)
 weights:
   alpha: 0.4   # x  : bidirectional NLI entailment (meaning)
   beta: 0.4    # C  : 1 - min(1, CER), spaces removed (characters)

@@ -38,8 +38,8 @@
     "enforce_eager": true
   },
   "n_items": 50,
-  "data": "/gpfs/home1/hanjiin28/NLP_CLASS/data/dataset.csv",
-  "fewshot": "/gpfs/home1/hanjiin28/NLP_CLASS/knowledge/fewshot.json",
+  "data": "data/dataset.csv",
+  "fewshot": "knowledge/fewshot.json",
   "system_raw": true,
   "vllm": "0.24.0",
   "git_commit": "a9b4e90",

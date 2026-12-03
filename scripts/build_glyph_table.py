@@ -10,7 +10,7 @@ No benchmark character decides anything here: the inventories are whole Unicode 
 score threshold is checked on the hand-written SHAPE entries of hangul_tools.py with the benchmark
 characters removed (validation set).
 
-Run on a node that has the fonts (the login node; GPU nodes have none):
+Run where the fonts below are installed:
   python3 scripts/build_glyph_table.py
 Needs Pillow, numpy, fontTools (system python3 here).
 """

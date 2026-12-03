@@ -2,8 +2,8 @@
 would read it". The transcription is later attached to the user message as tool output
 (src/pipeline.py, part "vlm"). The VLM sees only the image, never the text string.
 
-  python src/vlm_reader.py --render-only   # on the login node (needs the font)
-  python src/vlm_reader.py                 # on a GPU node (reads the saved PNGs)
+  python src/vlm_reader.py --render-only   # render the images (needs the fonts below)
+  python src/vlm_reader.py                 # transcribe on a GPU (reads the saved PNGs)
 v3 (scripts/v3/run_vlm_v3.sh): --data data/v3/dataset_v3.csv, --fewshot --fewshot-file
 knowledge/fewshot_v3.json, --data data/acro_fp.csv, each into its own --out.
 Writes <out>/images/<id>.png, <out>/transcriptions.jsonl, <out>/meta.json.
@@ -163,7 +163,7 @@ def main():
     (out / "images").mkdir(parents=True, exist_ok=True)
     imgs, missing = {}, {}
     if args.render_only:
-        # Render on a machine that has the font (login node); GPU nodes lack /usr/share/fonts.
+        # Rendering needs the fonts; it can run on a different machine from the transcription.
         font = korean_font()
         fallback = {}
         for r in items:

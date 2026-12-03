@@ -1,4 +1,4 @@
-"""Score model outputs: Score = alpha * x + beta * C + gamma * Rt (README section 6).
+"""Score model outputs: Score = alpha * x + beta * C + gamma * Rt (README section 5).
 
   x  = [P_entail(y -> y_hat) + P_entail(y_hat -> y)] / 2   (Korean NLI cross-encoder)
   C  = 1 - min(1, ED(y_hat, y) / |y|), whitespace removed
@@ -8,7 +8,7 @@ y = gold_answer (T5: the hidden message), y_hat = parsed `decoded`, s = gold_rat
 A missing `decoded` gives x = C = 0; a missing/invalid `rating` gives Rt = 0.
 Outputs whose JSON did not parse (parse_ok = False) score 0 on all three.
 
-Usage (run on a GPU node; CPU works but is slow):
+Usage (GPU recommended; CPU works but is slow):
   python src/metrics.py results/vanilla            # every <model>/outputs.jsonl under it
   python src/metrics.py results/vanilla --models qwen3-8b gemma4-12b
 
