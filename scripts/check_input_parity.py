@@ -8,6 +8,8 @@ off" block). Anything else, e.g. a built-in default system prompt or a date, is 
 
   python3 scripts/check_input_parity.py                               # v1 data + few-shot
   python3 scripts/check_input_parity.py --data data/v3/dataset_v3.csv --fewshot knowledge/fewshot_v3.json
+  (v3 with the vision tool: add --vlm-files results/v3/vlm_tool/qwen3vl-8b/{items,fewshot,acro_fp}.jsonl
+   and --conds m4,m14,...)
 """
 import argparse
 import json
@@ -51,9 +53,9 @@ def leftover(text, msgs):
     return "".join(rest)
 
 
-def load_vlm():
+def load_vlm(files):
     if not P.VLM:
-        for vf in P.VLM_FILES:
+        for vf in files:
             if vf.exists():
                 for line in open(vf, encoding="utf-8"):
                     rec = json.loads(line)
@@ -67,22 +69,28 @@ def main():
     ap.add_argument("--system-raw", action="store_true", help="as src/pipeline.py --system-raw")
     ap.add_argument("--conds", default=",".join(CONDS))
     ap.add_argument("--models", default=None, help="comma list; default all in models.yaml")
+    ap.add_argument("--vlm-files", default=",".join(str(f) for f in P.VLM_FILES),
+                    help="as src/pipeline.py --vlm-files")
     args = ap.parse_args()
+    vlm_files = [Path(f) for f in args.vlm_files.split(",") if f]
     cfg = yaml.safe_load(open(ROOT / "configs/models.yaml", encoding="utf-8"))
     system = (ROOT / "configs/prompts/vanilla_system.txt").read_text(encoding="utf-8")
     system = system if args.system_raw else system.strip()
     fewshot = P.load_fewshot(args.fewshot)
     items = load_items(args.data) + load_items(str(ROOT / "data/acro_fp.csv"))
 
-    msg_sets = []
+    msg_sets, no_vlm = [], []
     for c in args.conds.split(","):
         parts = P.CONDITIONS[c]
         sp = (system + (P.STYLE_NOTE if "style" in parts else "")
               + (P.BRIEF_NOTE if "brief" in parts else ""))
         for r in items:
             if "vlm" in parts:
-                load_vlm()
-                if r["id"] not in P.VLM:
+                load_vlm(vlm_files)
+                need = [r["id"]] + ([f"FS-{k + 1}" for k in range(len(fewshot))]
+                                    if "fewshot" in parts else [])
+                if any(i not in P.VLM for i in need):
+                    no_vlm.append((c, r["id"]))
                     continue
             msg_sets.append((c, r["id"], P.build_messages(parts, sp, r["obfuscated_text"], fewshot, r["id"])))
     for r in items:
@@ -96,6 +104,8 @@ def main():
     # the system prompt may keep its trailing newline under --system-raw; any other padding is reported
     bad_ws = [(c, i) for c, i, ms in msg_sets for m in ms[1:] if m["content"] != m["content"].strip()]
     print(f"message sets: {len(msg_sets)}; contents with leading/trailing whitespace: {len(bad_ws)}")
+    if no_vlm:
+        print(f"skipped (no vision transcription): {len(no_vlm)}, e.g. {no_vlm[:3]}")
 
     from huggingface_hub import snapshot_download
     from transformers import AutoTokenizer

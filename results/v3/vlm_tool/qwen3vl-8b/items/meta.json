@@ -1,0 +1,77 @@
+{
+  "vlm": "Qwen/Qwen3-VL-8B-Instruct",
+  "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+  "prompt_version": "v1",
+  "prompt": "This image shows a guest review of an accommodation, written in deliberately distorted Korean. Some Korean letters may be replaced by look-alike characters from other scripts or symbols, and some syllables may be written as separate letters.\nTranscribe the text the way a Korean reader would read it: write each character as the Korean letter it looks like, and join separated letters into syllables. Keep the line breaks. Do not fix spelling, do not paraphrase, do not translate.\nOutput only the transcription.",
+  "repetition_penalty": 1.0,
+  "images": "results/v3/vlm_tool/qwen3vl-8b/items/images",
+  "font": "/usr/share/fonts/google-noto-cjk/NotoSansCJK-Regular.ttc",
+  "font_size": 40,
+  "missing_glyphs": {
+    "T2-01": [
+      "⫫"
+    ],
+    "T2-02": [
+      "⫫"
+    ],
+    "T2-03": [
+      "⫫"
+    ],
+    "T2-04": [
+      "⫫"
+    ],
+    "T2-05": [
+      "⫫"
+    ],
+    "T2-06": [
+      "⫫"
+    ],
+    "T2-07": [
+      "⫫"
+    ],
+    "T2-08": [
+      "⫫"
+    ],
+    "T2-09": [
+      "⫫"
+    ],
+    "T2-10": [
+      "⫫"
+    ],
+    "T4-01": [
+      "⫫"
+    ],
+    "T4-02": [
+      "⫫"
+    ],
+    "T4-03": [
+      "⫫"
+    ],
+    "T4-04": [
+      "⫫"
+    ],
+    "T4-05": [
+      "⫫"
+    ],
+    "T4-06": [
+      "⫫"
+    ],
+    "T4-07": [
+      "⫫"
+    ],
+    "T4-08": [
+      "⫫"
+    ],
+    "T4-09": [
+      "⫫"
+    ],
+    "T4-10": [
+      "⫫"
+    ]
+  },
+  "data": "data/v3/dataset_v3.csv",
+  "vllm": "0.24.0",
+  "time_s": 53.2,
+  "host": "n081.hpc",
+  "finished_at": "2026-12-03T11:36:10"
+}

@@ -7,6 +7,9 @@
 - 모델: gemma4-e4b, gemma4-12b, qwen3-8b, qwen3-14b, midm2-mini, midm2-base (thinking 끔, greedy)
 - 지표: Score = 0.4x + 0.4C + 0.2Rt (x = 의미 일치(NLI), C = 글자 일치, Rt = 호/불호 정답 여부). 파싱 실패는 0점
 - 수치는 모두 **6개 모델 평균, 3회 평균 ± 표준편차**다.
+- 추가 실험: VLM 판독(M4)을 더한 16개 조합과 순서 분석은 [v3_vlm_results.md](v3_vlm_results.md)에 있다.
+  요약하면 VLM은 Score에 기여가 작고(Shapley +0.015), 세 방법 뒤에 붙이면 0.648 → 0.630으로 내려간다.
+  호/불호 판별(BA)은 0.824 → 0.853으로 오른다. 프롬프트 전문: [v3_prompts.md](v3_prompts.md)
 
 ## 1. 주요 결과: 세 방법을 쌓은 결과
 

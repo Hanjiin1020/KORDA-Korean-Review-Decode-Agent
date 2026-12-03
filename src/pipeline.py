@@ -77,7 +77,18 @@ CONDITIONS.update({
     # empty method set with the same format note and loop guard (baseline for the order study)
     "C0sg": {"style", "guard"},
 })
-# vision-tool transcriptions: benchmark items, few-shot examples (FS-k), false-positive set (FP-k)
+# Order study with the vision tool (2026-12-03, v3): M4 = vision tool. All subsets of {M1, M2, M3, M4}
+# that contain M4; names list the method numbers (m4 = vision tool alone, m1234 = all four, same
+# parts as C3tvs). Same format note; loop guard where there is no few-shot (few-shot has it built in).
+# M2 never reads the vision transcription: its line initials come from M1 if present, else raw text.
+CONDITIONS.update({
+    "m4": {"vlm", "style", "guard"}, "m14": {"tool", "vlm", "style", "guard"},
+    "m24": {"acro", "vlm", "style", "guard"}, "m34": {"fewshot", "vlm", "style"},
+    "m124": {"tool", "acro", "vlm", "style", "guard"}, "m134": {"tool", "fewshot", "vlm", "style"},
+    "m234": {"acro", "fewshot", "vlm", "style"}, "m1234": {"tool", "acro", "fewshot", "vlm", "style"},
+})
+# vision-tool transcriptions: benchmark items, few-shot examples (FS-k), false-positive set (FP-k).
+# Default = v1 files; v3 passes its own (--vlm-files) because v3 reuses the v1 item ids (T1-01 ...).
 VLM_FILES = [ROOT / "results/vlm_tool/qwen3vl-8b/transcriptions.jsonl",
              ROOT / "results/vlm_tool/qwen3vl-8b_fewshot/transcriptions.jsonl",
              ROOT / "results/vlm_tool/qwen3vl-8b_acro_fp/transcriptions.jsonl"]
@@ -165,7 +176,10 @@ def main():
                     help="system prompt file as is, with its trailing newline (the text every model got in\n                         results/cumulative, v1); default strips it")
     ap.add_argument("--fewshot", default=str(ROOT / "knowledge/fewshot.json"),
                     help="M3 examples; a binary `label` (v3: 1 = like, 0 = dislike) is shown as rating 5 / 1")
+    ap.add_argument("--vlm-files", default=",".join(str(f) for f in VLM_FILES),
+                    help="comma-separated transcriptions.jsonl files of the vision tool")
     args = ap.parse_args()
+    vlm_files = [Path(f) for f in args.vlm_files.split(",") if f]
 
     hangul_tools.set_variant(args.tool_variant)
     cfg = yaml.safe_load(open(args.config, encoding="utf-8"))
@@ -214,7 +228,7 @@ def main():
                       + (BRIEF_NOTE if "brief" in parts else ""))
         t0 = time.time()
         if "vlm" in parts and not VLM:
-            for vf in VLM_FILES:
+            for vf in vlm_files:
                 if vf.exists():
                     for line in open(vf, encoding="utf-8"):
                         rec = json.loads(line)
@@ -304,7 +318,8 @@ def main():
                 "chat_template_kwargs": {k: v for k, v in ctk.items() if k != "chat_template"},
                 "chat_template_file": mcfg.get("chat_template_file"),
                 "decoding": dec, "engine": eng, "n_items": len(items), "data": args.data, "fewshot": args.fewshot, "system_raw": args.system_raw,
-                "tool_variant": args.tool_variant, "tool_table_size": len(hangul_tools.TABLE),
+                "tool_variant": args.tool_variant,
+                "vlm_files": [str(f) for f in vlm_files] if "vlm" in parts else None, "tool_table_size": len(hangul_tools.TABLE),
                 "vllm": vllm.__version__, "git_commit": git_commit(), "host": os.uname().nodename,
                 "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
                 "time_load_s": round(t_load, 1), "time_generate_s": round(time.time() - t0, 1),
