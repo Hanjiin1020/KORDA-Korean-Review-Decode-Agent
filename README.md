@@ -188,6 +188,7 @@ results/
   v3/acro_fp/, v3/vlm_tool/, v3/tool_*/       오탐 세트, VLM 판독, 도구 비교
   cumulative/, acro_fp/, vlm_tool/            v1 누적 평가
   vanilla/, methods/, method_screening_v1/    v1 첫 vanilla 실행, 방법 선별
+LICENSE, LICENSE-DATA   코드 MIT, 데이터 CC BY 4.0
 analysis/
   v3_results.md        v3 결과
   v3_vlm_results.md    VLM 추가 실험과 4개 방법 순서 분석
@@ -207,6 +208,12 @@ analysis/
 - **남은 약점:** 받침(T1)과 복합(T4)은 최종 구성에서도 0.3 안팎이다.
 - **예시의 부작용:** 예시(M3)를 넣으면 긍정 후기를 불호로 보는 비율이 21%에서 29%로 오른다.
 - **사람 기준 미확인:** 사람이 이 문항(특히 ⊥, ⫫)을 얼마나 읽는지는 재지 않았다.
+
+## 라이선스
+
+- 코드 (`src/`, `scripts/`, `configs/`, `*.py`): [MIT](LICENSE)
+- 데이터·결과·문서 (`data/`, `knowledge/`, `results/`, `analysis/`): [CC BY 4.0](LICENSE-DATA). 출처를 밝히면 자유롭게 쓰고 고칠 수 있다.
+- `knowledge/ext/confusables.txt`는 Unicode, Inc.의 자료로 [Unicode License](https://www.unicode.org/terms_of_use.html)를 따른다.
 
 ## 참고문헌
 

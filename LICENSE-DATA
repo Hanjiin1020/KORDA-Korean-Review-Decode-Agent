@@ -1,0 +1,27 @@
+Copyright (c) 2026 The KORDA authors
+
+The data and documents in this repository are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+This covers:
+  - data/        the benchmark datasets (v1, v3) and the acrostic false-positive set
+  - knowledge/   few-shot examples, rulebooks and the glyph-shape table
+                 (except knowledge/ext/confusables.txt, see below)
+  - results/     model outputs, scores and run metadata
+  - analysis/    result reports (*.md)
+
+You may share and adapt this material for any purpose, including commercially,
+as long as you give appropriate credit, provide a link to the license, and
+indicate if changes were made.
+
+Third-party material (not covered by this license):
+  - knowledge/ext/confusables.txt is a copy of the Unicode Security Mechanisms
+    data file (UTS #39), (c) Unicode, Inc., distributed under the Unicode
+    License: https://www.unicode.org/terms_of_use.html
+  - Model outputs in results/ were generated with the models listed in README.md;
+    the models themselves are not included and keep their own licenses.
+
+Source code (src/, scripts/, configs/, data/v3/*.py, analysis/*.py) is licensed
+under the MIT License, see LICENSE.
